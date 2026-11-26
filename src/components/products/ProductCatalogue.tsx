@@ -95,24 +95,23 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
   const isFiltered = selectedCategory !== "all" || selectedBrand !== "all" || searchQuery !== "" || sortBy !== "featured";
 
   return (
-    <section id="products" className="py-16 md:py-24 bg-cream-50/70 border-b border-forest-800/10">
+    <section id="products" className="py-12 md:py-16 bg-cream-100 border-b border-forest-800/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-forest-800 bg-white px-3.5 py-1.5 rounded-full border border-forest-800/20 shadow-xs inline-flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-fresh"></span>
-            <span>Complete Store Inventory</span>
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-forest-950 mt-3 tracking-tight">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-fresh">
+            Store Inventory
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-forest-950 mt-1.5 tracking-tight">
             Browse All Products
           </h2>
-          <p className="text-sm sm:text-base text-charcoal-800/80 mt-2">
-            Search grocery essentials, filter by department or brand, and enquire directly on WhatsApp for stock availability and pack sizes.
+          <p className="text-sm text-charcoal-700 mt-1.5 leading-relaxed">
+            Search grocery essentials, filter by department or brand, and enquire directly on WhatsApp for availability and pack sizes.
           </p>
         </div>
 
         {/* Filter & Search Bar Toolbar */}
-        <div className="bg-white rounded-3xl p-4 sm:p-6 shadow-soft-sm border border-forest-800/15 mb-8 space-y-4">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-forest-800/10 shadow-soft-sm mb-6 space-y-3.5">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
             {/* Search Input */}
             <div className="md:col-span-5 relative">
@@ -192,13 +191,14 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
           </div>
 
           {/* Category Chips Scroll Row */}
-          <div className="pt-2 border-t border-forest-800/10 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          <div className="pt-2.5 border-t border-forest-800/10 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
             <button
+              type="button"
               onClick={() => onSelectCategory("all")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
                 selectedCategory === "all"
-                  ? "bg-forest-800 text-white shadow-xs"
-                  : "bg-cream-100 hover:bg-cream-200 text-charcoal-900 border border-forest-800/15"
+                  ? "bg-forest-800 text-white"
+                  : "bg-cream-50 hover:bg-cream-200 text-charcoal-900 border border-forest-800/10"
               }`}
             >
               All Categories ({products.length})
@@ -208,15 +208,16 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
               const isSelected = selectedCategory === cat.slug;
               return (
                 <button
+                  type="button"
                   key={cat.id}
                   onClick={() => onSelectCategory(cat.slug)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
                     isSelected
-                      ? "bg-forest-800 text-white shadow-xs"
-                      : "bg-cream-100 hover:bg-cream-200 text-charcoal-900 border border-forest-800/15"
+                      ? "bg-forest-800 text-white"
+                      : "bg-cream-50 hover:bg-cream-200 text-charcoal-900 border border-forest-800/10"
                   }`}
                 >
-                  <span>{cat.name}</span>
+                  {cat.name}
                 </button>
               );
             })}
@@ -269,8 +270,8 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
             )}
           </div>
 
-          <div className="text-right text-[11px] text-charcoal-700 font-semibold">
-            Tap "Enquire on WhatsApp" on any item to check live stock & pack sizes
+          <div className="text-left sm:text-right text-[11px] text-charcoal-700 font-semibold">
+            Tap “Enquire on WhatsApp” on any item to check live stock &amp; pack sizes
           </div>
         </div>
 

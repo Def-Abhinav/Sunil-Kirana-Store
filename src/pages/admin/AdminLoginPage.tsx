@@ -94,7 +94,7 @@ export const AdminLoginPage: React.FC = () => {
                 <span>Supabase Not Configured</span>
               </div>
               <p className="leading-relaxed">
-                Database environment variables are missing. Add <code className="bg-white px-1 py-0.5 rounded font-mono border border-mango-200">VITE_SUPABASE_URL</code> and <code className="bg-white px-1 py-0.5 rounded font-mono border border-mango-200">VITE_SUPABASE_ANON_KEY</code> to your <code className="font-mono">.env</code> file.
+                Database environment variables are missing. Add <code className="bg-white px-1 py-0.5 rounded font-mono border border-mango-200">VITE_SUPABASE_URL</code> and <code className="bg-white px-1 py-0.5 rounded font-mono border border-mango-200">VITE_SUPABASE_ANON_KEY</code> to your <code className="font-mono">.env.local</code> file.
               </p>
               <button
                 type="button"

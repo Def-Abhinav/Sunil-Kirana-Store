@@ -18,8 +18,8 @@
 -- 1. Create categories table
 CREATE TABLE IF NOT EXISTS public.categories (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    name TEXT NOT NULL,
-    slug TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL CHECK (char_length(btrim(name)) > 0),
+    slug TEXT NOT NULL UNIQUE CHECK (char_length(btrim(slug)) > 0),
     description TEXT,
     icon_name TEXT DEFAULT 'Wheat',
     image_path TEXT,
@@ -33,15 +33,15 @@ CREATE TABLE IF NOT EXISTS public.categories (
 -- category_id has ON DELETE RESTRICT to prevent accidental orphan products
 CREATE TABLE IF NOT EXISTS public.products (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    name TEXT NOT NULL,
-    slug TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL CHECK (char_length(btrim(name)) > 0),
+    slug TEXT NOT NULL UNIQUE CHECK (char_length(btrim(slug)) > 0),
     description TEXT,
     category_id UUID NOT NULL REFERENCES public.categories(id) ON DELETE RESTRICT,
     brand TEXT,
     pack_size TEXT,
-    variants TEXT[] DEFAULT '{}',
+    variants TEXT[] NOT NULL DEFAULT '{}',
     subcategory TEXT,
-    search_keywords TEXT[] DEFAULT '{}',
+    search_keywords TEXT[] NOT NULL DEFAULT '{}',
     image_path TEXT,
     is_featured BOOLEAN NOT NULL DEFAULT false,
     is_active BOOLEAN NOT NULL DEFAULT false,
@@ -54,29 +54,33 @@ CREATE TABLE IF NOT EXISTS public.products (
 -- Explicitly restricted to authorized store administrators
 CREATE TABLE IF NOT EXISTS public.admin_users (
     user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
-    email TEXT NOT NULL,
-    role TEXT NOT NULL DEFAULT 'admin',
+    email TEXT NOT NULL CHECK (char_length(btrim(email)) > 0),
+    role TEXT NOT NULL DEFAULT 'admin' CHECK (role IN ('admin')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
 );
 
 -- 4. Create Indexes for performant querying
 CREATE INDEX IF NOT EXISTS idx_categories_is_active ON public.categories(is_active);
 CREATE INDEX IF NOT EXISTS idx_categories_sort_order ON public.categories(sort_order);
+CREATE INDEX IF NOT EXISTS idx_categories_slug ON public.categories(slug);
 CREATE INDEX IF NOT EXISTS idx_products_category_id ON public.products(category_id);
 CREATE INDEX IF NOT EXISTS idx_products_is_active ON public.products(is_active);
 CREATE INDEX IF NOT EXISTS idx_products_is_featured ON public.products(is_featured);
 CREATE INDEX IF NOT EXISTS idx_products_sort_order ON public.products(sort_order);
 CREATE INDEX IF NOT EXISTS idx_products_slug ON public.products(slug);
-CREATE INDEX IF NOT EXISTS idx_categories_slug ON public.categories(slug);
+CREATE INDEX IF NOT EXISTS idx_products_active_sort ON public.products(is_active, sort_order, created_at DESC);
 
 -- 5. Updated At Trigger Function
 CREATE OR REPLACE FUNCTION public.handle_updated_at()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = public, pg_temp
+AS $$
 BEGIN
     NEW.updated_at = timezone('utc'::text, now());
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$$;
 
 -- Apply updated_at triggers
 DROP TRIGGER IF EXISTS set_categories_updated_at ON public.categories;
@@ -97,10 +101,12 @@ RETURNS BOOLEAN
 LANGUAGE sql
 SECURITY DEFINER
 STABLE
+SET search_path = public, pg_temp
 AS $$
     SELECT EXISTS (
         SELECT 1 FROM public.admin_users
         WHERE user_id = auth.uid()
+          AND role = 'admin'
     );
 $$;
 
@@ -108,6 +114,11 @@ $$;
 ALTER TABLE public.categories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
+
+-- Harden table privileges on admin_users so frontend roles can never mutate the allowlist
+REVOKE ALL ON public.admin_users FROM PUBLIC;
+REVOKE INSERT, UPDATE, DELETE ON public.admin_users FROM anon, authenticated;
+GRANT SELECT ON public.admin_users TO authenticated;
 
 -- 8. Row Level Security Policies
 
@@ -166,14 +177,11 @@ CREATE POLICY "Admin Delete Products" ON public.products
     USING (public.is_admin());
 
 -- Admin Users Policies
--- Only authenticated admins can view the allowlist
+-- Only authenticated admins can view the allowlist (no INSERT/UPDATE/DELETE policies exist)
 DROP POLICY IF EXISTS "Admins View Admin Allowlist" ON public.admin_users;
 CREATE POLICY "Admins View Admin Allowlist" ON public.admin_users
     FOR SELECT TO authenticated
     USING (public.is_admin());
-
--- Client users CANNOT insert/update/delete admin_users (prevents self-elevation).
--- Administrative users must be created via initial setup script or database SQL console.
 
 -- 9. Storage Bucket Configuration for 'product-images'
 -- Create the bucket if it does not already exist
@@ -202,16 +210,20 @@ DROP POLICY IF EXISTS "Admin Upload Product Images" ON storage.objects;
 CREATE POLICY "Admin Upload Product Images" ON storage.objects
     FOR INSERT TO authenticated
     WITH CHECK (
-        bucket_id = 'product-images' 
+        bucket_id = 'product-images'
         AND public.is_admin()
     );
 
--- Only authenticated admins can update product images
+-- Only authenticated admins can replace/update product images
 DROP POLICY IF EXISTS "Admin Update Product Images" ON storage.objects;
 CREATE POLICY "Admin Update Product Images" ON storage.objects
     FOR UPDATE TO authenticated
     USING (
-        bucket_id = 'product-images' 
+        bucket_id = 'product-images'
+        AND public.is_admin()
+    )
+    WITH CHECK (
+        bucket_id = 'product-images'
         AND public.is_admin()
     );
 
@@ -220,7 +232,7 @@ DROP POLICY IF EXISTS "Admin Delete Product Images" ON storage.objects;
 CREATE POLICY "Admin Delete Product Images" ON storage.objects
     FOR DELETE TO authenticated
     USING (
-        bucket_id = 'product-images' 
+        bucket_id = 'product-images'
         AND public.is_admin()
     );
 
@@ -535,9 +547,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'rice-atta-grains' LIMIT 1),
     'Aashirvaad',
     '5 kg',
-    '"1 kg","5 kg","10 kg"'::text[],
+    ARRAY['1 kg', '5 kg', '10 kg']::text[],
     'Atta & Flours',
-    '"atta","wheat flour","aashirvaad","roti","flour","chakki","grains"'::text[],
+    ARRAY['atta', 'wheat flour', 'aashirvaad', 'roti', 'flour', 'chakki', 'grains']::text[],
     'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -568,9 +580,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'rice-atta-grains' LIMIT 1),
     'Daawat',
     '5 kg',
-    '"1 kg","5 kg"'::text[],
+    ARRAY['1 kg', '5 kg']::text[],
     'Basmati Rice',
-    '"rice","basmati","daawat","rozana","chawal","biryani","pulao"'::text[],
+    ARRAY['rice', 'basmati', 'daawat', 'rozana', 'chawal', 'biryani', 'pulao']::text[],
     'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -601,9 +613,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'rice-atta-grains' LIMIT 1),
     'India Gate',
     '5 kg',
-    '"1 kg","5 kg"'::text[],
+    ARRAY['1 kg', '5 kg']::text[],
     'Basmati Rice',
-    '"india gate","rice","basmati","chawal","feast rozana"'::text[],
+    ARRAY['india gate', 'rice', 'basmati', 'chawal', 'feast rozana']::text[],
     'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -634,9 +646,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'rice-atta-grains' LIMIT 1),
     'Sunil Kirana Select',
     '10 kg',
-    '"5 kg","10 kg","25 kg"'::text[],
+    ARRAY['5 kg', '10 kg', '25 kg']::text[],
     'Everyday Rice',
-    '"sona masoori","rice","chawal","south indian rice","daily rice"'::text[],
+    ARRAY['sona masoori', 'rice', 'chawal', 'south indian rice', 'daily rice']::text[],
     'https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -667,9 +679,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'rice-atta-grains' LIMIT 1),
     'Fortune',
     '500g',
-    '"500g","1 kg"'::text[],
+    ARRAY['500g', '1 kg']::text[],
     'Poha & Suji',
-    '"poha","chiwda","flattened rice","breakfast","fortune"'::text[],
+    ARRAY['poha', 'chiwda', 'flattened rice', 'breakfast', 'fortune']::text[],
     'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -700,9 +712,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'rice-atta-grains' LIMIT 1),
     'Rajdhani',
     '500g',
-    '"500g","1 kg"'::text[],
+    ARRAY['500g', '1 kg']::text[],
     'Poha & Suji',
-    '"sooji","suji","rava","semolina","halwa","upma"'::text[],
+    ARRAY['sooji', 'suji', 'rava', 'semolina', 'halwa', 'upma']::text[],
     'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -733,9 +745,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'dal-pulses' LIMIT 1),
     'Tata Sampann',
     '1 kg',
-    '"500g","1 kg","2 kg"'::text[],
+    ARRAY['500g', '1 kg', '2 kg']::text[],
     'Yellow Dals',
-    '"toor dal","arhar dal","tata sampann","pulses","dal","sambhar"'::text[],
+    ARRAY['toor dal', 'arhar dal', 'tata sampann', 'pulses', 'dal', 'sambhar']::text[],
     'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -766,9 +778,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'dal-pulses' LIMIT 1),
     'Tata Sampann',
     '1 kg',
-    '"500g","1 kg"'::text[],
+    ARRAY['500g', '1 kg']::text[],
     'Yellow Dals',
-    '"moong dal","yellow dal","khichdi","dal","tata"'::text[],
+    ARRAY['moong dal', 'yellow dal', 'khichdi', 'dal', 'tata']::text[],
     'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -799,9 +811,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'dal-pulses' LIMIT 1),
     'Fortune',
     '1 kg',
-    '"500g","1 kg"'::text[],
+    ARRAY['500g', '1 kg']::text[],
     'Chana & Rajma',
-    '"chana dal","bengal gram","fortune","dal","tadka"'::text[],
+    ARRAY['chana dal', 'bengal gram', 'fortune', 'dal', 'tadka']::text[],
     'https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -832,9 +844,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'dal-pulses' LIMIT 1),
     'Sunil Kirana Select',
     '1 kg',
-    '"500g","1 kg"'::text[],
+    ARRAY['500g', '1 kg']::text[],
     'Chana & Rajma',
-    '"rajma","kidney beans","chitra","punjabi rajma","beans"'::text[],
+    ARRAY['rajma', 'kidney beans', 'chitra', 'punjabi rajma', 'beans']::text[],
     'https://images.unsplash.com/photo-1551462147-ff29053fad3e?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -865,9 +877,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'dal-pulses' LIMIT 1),
     'Sunil Kirana Select',
     '1 kg',
-    '"500g","1 kg","2 kg"'::text[],
+    ARRAY['500g', '1 kg', '2 kg']::text[],
     'Chana & Rajma',
-    '"kabuli chana","chhole","chickpeas","safed chana"'::text[],
+    ARRAY['kabuli chana', 'chhole', 'chickpeas', 'safed chana']::text[],
     'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -898,9 +910,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'cooking-oil-ghee' LIMIT 1),
     'Amul',
     '1 L',
-    '"500 ml","1 L","5 L"'::text[],
+    ARRAY['500 ml', '1 L', '5 L']::text[],
     'Pure Ghee',
-    '"ghee","amul ghee","desi ghee","pure ghee","cooking oil"'::text[],
+    ARRAY['ghee', 'amul ghee', 'desi ghee', 'pure ghee', 'cooking oil']::text[],
     'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -931,9 +943,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'cooking-oil-ghee' LIMIT 1),
     'Fortune',
     '1 L',
-    '"1 L","5 L (Jar)"'::text[],
+    ARRAY['1 L', '5 L (Jar)']::text[],
     'Mustard Oil',
-    '"mustard oil","sarson ka tel","kachi ghani","fortune","tel"'::text[],
+    ARRAY['mustard oil', 'sarson ka tel', 'kachi ghani', 'fortune', 'tel']::text[],
     'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -964,9 +976,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'cooking-oil-ghee' LIMIT 1),
     'Fortune',
     '1 L Pouch',
-    '"1 L Pouch","5 L Jar"'::text[],
+    ARRAY['1 L Pouch', '5 L Jar']::text[],
     'Refined Oil',
-    '"sunflower oil","refined oil","cooking oil","fortune oil"'::text[],
+    ARRAY['sunflower oil', 'refined oil', 'cooking oil', 'fortune oil']::text[],
     'https://images.unsplash.com/photo-1528750997573-59b89d56f4f7?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -997,9 +1009,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'cooking-oil-ghee' LIMIT 1),
     'Dhara',
     '1 L',
-    '"1 L","5 L"'::text[],
+    ARRAY['1 L', '5 L']::text[],
     'Groundnut Oil',
-    '"groundnut oil","mungfali tel","dhara","peanut oil"'::text[],
+    ARRAY['groundnut oil', 'mungfali tel', 'dhara', 'peanut oil']::text[],
     'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1030,9 +1042,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'spices-masalas' LIMIT 1),
     'Everest',
     '200g',
-    '"100g","200g","500g"'::text[],
+    ARRAY['100g', '200g', '500g']::text[],
     'Ground Spices',
-    '"haldi","turmeric","everest","masala","spices"'::text[],
+    ARRAY['haldi', 'turmeric', 'everest', 'masala', 'spices']::text[],
     'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -1063,9 +1075,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'spices-masalas' LIMIT 1),
     'Everest',
     '200g',
-    '"100g","200g","500g"'::text[],
+    ARRAY['100g', '200g', '500g']::text[],
     'Ground Spices',
-    '"mirchi","chilli powder","lal mirch","everest","tikhalal"'::text[],
+    ARRAY['mirchi', 'chilli powder', 'lal mirch', 'everest', 'tikhalal']::text[],
     'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1096,9 +1108,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'spices-masalas' LIMIT 1),
     'Tata Sampann',
     '200g',
-    '"100g","200g","500g"'::text[],
+    ARRAY['100g', '200g', '500g']::text[],
     'Ground Spices',
-    '"dhaniya","coriander powder","tata sampann","masala"'::text[],
+    ARRAY['dhaniya', 'coriander powder', 'tata sampann', 'masala']::text[],
     'https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1129,9 +1141,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'spices-masalas' LIMIT 1),
     'MDH',
     '100g',
-    '"100g","200g"'::text[],
+    ARRAY['100g', '200g']::text[],
     'Blended Masalas',
-    '"garam masala","mdh","spices","sabzi masala"'::text[],
+    ARRAY['garam masala', 'mdh', 'spices', 'sabzi masala']::text[],
     'https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -1162,9 +1174,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'spices-masalas' LIMIT 1),
     'Sunil Kirana Select',
     '200g',
-    '"100g","200g","500g"'::text[],
+    ARRAY['100g', '200g', '500g']::text[],
     'Whole Spices',
-    '"jeera","cumin","tadka","whole spices","zeera"'::text[],
+    ARRAY['jeera', 'cumin', 'tadka', 'whole spices', 'zeera']::text[],
     'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1195,9 +1207,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'salt-sugar-sweeteners' LIMIT 1),
     'Tata',
     '1 kg',
-    '"1 kg"'::text[],
+    ARRAY['1 kg']::text[],
     'Table Salt',
-    '"salt","namak","tata salt","iodised salt"'::text[],
+    ARRAY['salt', 'namak', 'tata salt', 'iodised salt']::text[],
     'https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -1228,9 +1240,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'salt-sugar-sweeteners' LIMIT 1),
     'Madhur',
     '1 kg',
-    '"1 kg","5 kg"'::text[],
+    ARRAY['1 kg', '5 kg']::text[],
     'Refined Sugar',
-    '"sugar","cheeni","madhur sugar","sweetener"'::text[],
+    ARRAY['sugar', 'cheeni', 'madhur sugar', 'sweetener']::text[],
     'https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1261,9 +1273,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'salt-sugar-sweeteners' LIMIT 1),
     'Sunil Kirana Select',
     '1 kg',
-    '"500g","1 kg"'::text[],
+    ARRAY['500g', '1 kg']::text[],
     'Jaggery & Gud',
-    '"jaggery","gud","gur","desi sweetener","organic"'::text[],
+    ARRAY['jaggery', 'gud', 'gur', 'desi sweetener', 'organic']::text[],
     'https://images.unsplash.com/photo-1590736969955-71cc94801759?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1294,9 +1306,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'biscuits-bakery' LIMIT 1),
     'Parle',
     '800g Family Pack',
-    '"250g","800g Family Pack"'::text[],
+    ARRAY['250g', '800g Family Pack']::text[],
     'Glucose Biscuits',
-    '"parle g","biscuit","glucose biscuit","tea snack","parle"'::text[],
+    ARRAY['parle g', 'biscuit', 'glucose biscuit', 'tea snack', 'parle']::text[],
     'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -1327,9 +1339,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'biscuits-bakery' LIMIT 1),
     'Britannia',
     '600g Multipack',
-    '"200g","600g Multipack"'::text[],
+    ARRAY['200g', '600g Multipack']::text[],
     'Butter Cookies',
-    '"good day","britannia","butter cookies","biscuits"'::text[],
+    ARRAY['good day', 'britannia', 'butter cookies', 'biscuits']::text[],
     'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1360,9 +1372,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'biscuits-bakery' LIMIT 1),
     'Britannia',
     '400g',
-    '"200g","400g"'::text[],
+    ARRAY['200g', '400g']::text[],
     'Rusk & Toast',
-    '"rusk","toast","britannia","toastea","chai rusk"'::text[],
+    ARRAY['rusk', 'toast', 'britannia', 'toastea', 'chai rusk']::text[],
     'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1393,9 +1405,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'snacks-namkeen' LIMIT 1),
     'Haldiram''s',
     '400g',
-    '"200g","400g","1 kg"'::text[],
+    ARRAY['200g', '400g', '1 kg']::text[],
     'Bhujia & Sev',
-    '"aloo bhujia","haldiram","namkeen","sev","snacks"'::text[],
+    ARRAY['aloo bhujia', 'haldiram', 'namkeen', 'sev', 'snacks']::text[],
     'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -1426,9 +1438,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'snacks-namkeen' LIMIT 1),
     'Haldiram''s',
     '400g',
-    '"200g","400g"'::text[],
+    ARRAY['200g', '400g']::text[],
     'Mixtures',
-    '"khatta meetha","mixture","haldiram","namkeen","snack"'::text[],
+    ARRAY['khatta meetha', 'mixture', 'haldiram', 'namkeen', 'snack']::text[],
     'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1459,9 +1471,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'tea-coffee-beverages' LIMIT 1),
     'Tata Tea',
     '500g',
-    '"250g","500g","1 kg"'::text[],
+    ARRAY['250g', '500g', '1 kg']::text[],
     'Tea & Chai',
-    '"tea","chai","tata tea","tata gold","assam tea","beverages"'::text[],
+    ARRAY['tea', 'chai', 'tata tea', 'tata gold', 'assam tea', 'beverages']::text[],
     'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -1492,9 +1504,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'tea-coffee-beverages' LIMIT 1),
     'Brooke Bond',
     '500g',
-    '"250g","500g","1 kg"'::text[],
+    ARRAY['250g', '500g', '1 kg']::text[],
     'Tea & Chai',
-    '"red label","tea","chai","natural care","beverages"'::text[],
+    ARRAY['red label', 'tea', 'chai', 'natural care', 'beverages']::text[],
     'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1525,9 +1537,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'tea-coffee-beverages' LIMIT 1),
     'Nescafe',
     '100g Glass Jar',
-    '"50g Pouch","100g Glass Jar","200g Glass Jar"'::text[],
+    ARRAY['50g Pouch', '100g Glass Jar', '200g Glass Jar']::text[],
     'Instant Coffee',
-    '"coffee","nescafe","instant coffee","classic"'::text[],
+    ARRAY['coffee', 'nescafe', 'instant coffee', 'classic']::text[],
     'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1558,9 +1570,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'dairy-breakfast' LIMIT 1),
     'Amul',
     '500g',
-    '"100g","500g"'::text[],
+    ARRAY['100g', '500g']::text[],
     'Butter & Spreads',
-    '"amul","butter","makhan","breakfast","dairy"'::text[],
+    ARRAY['amul', 'butter', 'makhan', 'breakfast', 'dairy']::text[],
     'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -1591,9 +1603,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'dairy-breakfast' LIMIT 1),
     'Quaker',
     '1 kg',
-    '"400g","1 kg"'::text[],
+    ARRAY['400g', '1 kg']::text[],
     'Cereals & Oats',
-    '"oats","quaker","breakfast","porridge","healthy"'::text[],
+    ARRAY['oats', 'quaker', 'breakfast', 'porridge', 'healthy']::text[],
     'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1624,9 +1636,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'packaged-instant-meals' LIMIT 1),
     'Nestle Maggi',
     'Pack of 12 (840g)',
-    '"Pack of 4","Pack of 8","Pack of 12"'::text[],
+    ARRAY['Pack of 4', 'Pack of 8', 'Pack of 12']::text[],
     'Noodles & Pasta',
-    '"maggi","noodles","instant noodles","masala noodles","nestle"'::text[],
+    ARRAY['maggi', 'noodles', 'instant noodles', 'masala noodles', 'nestle']::text[],
     'https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -1657,9 +1669,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'packaged-instant-meals' LIMIT 1),
     'Kissan',
     '950g',
-    '"500g","950g"'::text[],
+    ARRAY['500g', '950g']::text[],
     'Sauces & Condiments',
-    '"ketchup","sauce","kissan","tomato sauce"'::text[],
+    ARRAY['ketchup', 'sauce', 'kissan', 'tomato sauce']::text[],
     'https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1690,9 +1702,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'personal-care' LIMIT 1),
     'Dettol',
     'Pack of 4 (125g each)',
-    '"Pack of 4","Pack of 5 Mega Saver"'::text[],
+    ARRAY['Pack of 4', 'Pack of 5 Mega Saver']::text[],
     'Soaps & Body Wash',
-    '"dettol","soap","bathing soap","germ protection","personal care"'::text[],
+    ARRAY['dettol', 'soap', 'bathing soap', 'germ protection', 'personal care']::text[],
     'https://images.unsplash.com/photo-1607006314605-77292275f64f?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -1723,9 +1735,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'personal-care' LIMIT 1),
     'Colgate',
     '500g Value Pack',
-    '"150g","300g","500g Value Pack"'::text[],
+    ARRAY['150g', '300g', '500g Value Pack']::text[],
     'Oral Care',
-    '"colgate","toothpaste","oral care","brush","teeth"'::text[],
+    ARRAY['colgate', 'toothpaste', 'oral care', 'brush', 'teeth']::text[],
     'https://images.unsplash.com/photo-1559591937-e1032a13511b?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1756,9 +1768,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'personal-care' LIMIT 1),
     'Parachute',
     '500 ml Bottle',
-    '"200 ml","500 ml","1 L"'::text[],
+    ARRAY['200 ml', '500 ml', '1 L']::text[],
     'Hair Care',
-    '"parachute","coconut oil","hair oil","nariyal tel"'::text[],
+    ARRAY['parachute', 'coconut oil', 'hair oil', 'nariyal tel']::text[],
     'https://images.unsplash.com/photo-1608248597359-5b5832a8740c?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1789,9 +1801,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'home-cleaning' LIMIT 1),
     'Surf Excel',
     '4 kg Pack',
-    '"1 kg","2 kg","4 kg"'::text[],
+    ARRAY['1 kg', '2 kg', '4 kg']::text[],
     'Laundry Detergents',
-    '"surf excel","detergent","washing powder","laundry","cleaner"'::text[],
+    ARRAY['surf excel', 'detergent', 'washing powder', 'laundry', 'cleaner']::text[],
     'https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -1822,9 +1834,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'home-cleaning' LIMIT 1),
     'Vim',
     'Pack of 3 (300g each)',
-    '"Single 300g","Pack of 3"'::text[],
+    ARRAY['Single 300g', 'Pack of 3']::text[],
     'Dishwashing',
-    '"vim","dishwash","bartan bar","lemon","cleaner"'::text[],
+    ARRAY['vim', 'dishwash', 'bartan bar', 'lemon', 'cleaner']::text[],
     'https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1855,9 +1867,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'home-cleaning' LIMIT 1),
     'Lizol',
     '1 L',
-    '"500 ml","1 L","2 L"'::text[],
+    ARRAY['500 ml', '1 L', '2 L']::text[],
     'Floor Cleaners',
-    '"lizol","floor cleaner","disinfectant","cleaning"'::text[],
+    ARRAY['lizol', 'floor cleaner', 'disinfectant', 'cleaning']::text[],
     'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1888,9 +1900,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'household-essentials' LIMIT 1),
     'Freshwrapp',
     '18 Metres',
-    '"9 Metres","18 Metres","25 Metres"'::text[],
+    ARRAY['9 Metres', '18 Metres', '25 Metres']::text[],
     'Kitchen Storage & Wrap',
-    '"foil","aluminium foil","freshwrapp","kitchen wrap","household"'::text[],
+    ARRAY['foil', 'aluminium foil', 'freshwrapp', 'kitchen wrap', 'household']::text[],
     'https://images.unsplash.com/photo-1590736969955-71cc94801759?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1921,9 +1933,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'household-essentials' LIMIT 1),
     'Origami',
     'Pack of 2 Rolls',
-    '"Pack of 2 Rolls","Pack of 4 Rolls"'::text[],
+    ARRAY['Pack of 2 Rolls', 'Pack of 4 Rolls']::text[],
     'Paper & Tissues',
-    '"tissue","kitchen roll","origami","paper towel"'::text[],
+    ARRAY['tissue', 'kitchen roll', 'origami', 'paper towel']::text[],
     'https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -1954,9 +1966,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'pooja-festive-essentials' LIMIT 1),
     'Cycle Pure',
     'Pack of 250 Sticks',
-    '"Pack of 100 Sticks","Pack of 250 Sticks"'::text[],
+    ARRAY['Pack of 100 Sticks', 'Pack of 250 Sticks']::text[],
     'Incense Sticks',
-    '"agarbatti","cycle","incense","pooja","dhoop","mandir"'::text[],
+    ARRAY['agarbatti', 'cycle', 'incense', 'pooja', 'dhoop', 'mandir']::text[],
     'https://images.unsplash.com/photo-1608889825205-eebdb9fc5806?auto=format&fit=crop&w=800&q=80',
     true,
     true, -- Published by default for seed inventory
@@ -1987,9 +1999,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'pooja-festive-essentials' LIMIT 1),
     'CamPure',
     '100g Jar',
-    '"50g Jar","100g Jar"'::text[],
+    ARRAY['50g Jar', '100g Jar']::text[],
     'Camphor & Batti',
-    '"camphor","kapoor","aarti","pooja","campure"'::text[],
+    ARRAY['camphor', 'kapoor', 'aarti', 'pooja', 'campure']::text[],
     'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -2020,9 +2032,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'baby-care' LIMIT 1),
     'Himalaya',
     'Pack of 4 (75g each)',
-    '"Pack of 2","Pack of 4"'::text[],
+    ARRAY['Pack of 2', 'Pack of 4']::text[],
     'Baby Bath',
-    '"baby soap","himalaya","baby care","gentle soap"'::text[],
+    ARRAY['baby soap', 'himalaya', 'baby care', 'gentle soap']::text[],
     'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory
@@ -2053,9 +2065,9 @@ VALUES (
     (SELECT id FROM public.categories WHERE slug = 'baby-care' LIMIT 1),
     'Pampers',
     'Pack of 72 Wipes',
-    '"Pack of 72","Pack of 2 x 72"'::text[],
+    ARRAY['Pack of 72', 'Pack of 2 x 72']::text[],
     'Baby Diapering',
-    '"baby wipes","wipes","pampers","baby care"'::text[],
+    ARRAY['baby wipes', 'wipes', 'pampers', 'baby care']::text[],
     'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=800&q=80',
     false,
     true, -- Published by default for seed inventory

@@ -63,8 +63,7 @@ function escapeSql(str) {
 
 function escapeArray(arr) {
   if (!arr || !Array.isArray(arr) || arr.length === 0) return "'{}'::text[]";
-  const elements = arr.map(e => `"${String(e).replace(/"/g, '\\"')}"`).join(',');
-  return `'${elements.replace(/'/g, "''")}'::text[]`;
+  return `ARRAY[${arr.map(e => escapeSql(e)).join(', ')}]::text[]`;
 }
 
 let seedSql = `-- ============================================================================

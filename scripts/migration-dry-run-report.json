@@ -1,0 +1,1074 @@
+{
+  "mode": "dry-run",
+  "timestamp": "2026-11-25T23:47:55.074Z",
+  "supabaseUrl": "https://heqotrbvtlrxrroczgoh.supabase.co",
+  "authMode": "anon (dry-run read-only)",
+  "bucketVerification": {
+    "bucketName": "product-images",
+    "verifiedViaAdminApi": false,
+    "public": true,
+    "fileSizeLimitBytes": 5242880,
+    "allowedMimeTypes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "note": "Running dry-run without SUPABASE_SERVICE_ROLE_KEY; bucket list verified via public read, bucket metadata uses migration limits (5 MB, jpeg/png/webp). Live run requires SUPABASE_SERVICE_ROLE_KEY."
+  },
+  "existingRecordsBeforeRun": {
+    "categoriesCount": 1,
+    "productsCount": 1
+  },
+  "sourceCounts": {
+    "rawCategories": 15,
+    "validCategories": 15,
+    "rawProducts": 47,
+    "validProducts": 47
+  },
+  "validationErrors": [],
+  "images": {
+    "uploaded": [],
+    "plannedUploads": [
+      {
+        "folder": "categories",
+        "slug": "rice-atta-grains",
+        "path": "categories/rice-atta-grains.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 146696,
+        "source": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "dal-pulses",
+        "path": "categories/dal-pulses.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 142428,
+        "source": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "cooking-oil-ghee",
+        "path": "categories/cooking-oil-ghee.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 76436,
+        "source": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "spices-masalas",
+        "path": "categories/spices-masalas.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 142428,
+        "source": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "salt-sugar-sweeteners",
+        "path": "categories/salt-sugar-sweeteners.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 38382,
+        "source": "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "biscuits-bakery",
+        "path": "categories/biscuits-bakery.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 143398,
+        "source": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "snacks-namkeen",
+        "path": "categories/snacks-namkeen.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 37854,
+        "source": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "tea-coffee-beverages",
+        "path": "categories/tea-coffee-beverages.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 199418,
+        "source": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "dairy-breakfast",
+        "path": "categories/dairy-breakfast.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 75784,
+        "source": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "packaged-instant-meals",
+        "path": "categories/packaged-instant-meals.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 93228,
+        "source": "https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "personal-care",
+        "path": "categories/personal-care.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 41046,
+        "source": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "home-cleaning",
+        "path": "categories/home-cleaning.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 40600,
+        "source": "https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "household-essentials",
+        "path": "categories/household-essentials.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 102252,
+        "source": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "pooja-festive-essentials",
+        "path": "categories/pooja-festive-essentials.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 113634,
+        "source": "https://images.unsplash.com/photo-1608889825205-eebdb9fc5806?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "categories",
+        "slug": "baby-care",
+        "path": "categories/baby-care.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 107212,
+        "source": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "aashirvaad-shudh-chakki-atta",
+        "path": "products/aashirvaad-shudh-chakki-atta.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 198570,
+        "source": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "daawat-rozana-basmati-rice",
+        "path": "products/daawat-rozana-basmati-rice.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 146696,
+        "source": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "india-gate-feast-rozana-basmati-rice",
+        "path": "products/india-gate-feast-rozana-basmati-rice.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 56578,
+        "source": "https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "sunil-kirana-select-sona-masoori-raw-rice",
+        "path": "products/sunil-kirana-select-sona-masoori-raw-rice.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 69412,
+        "source": "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "fortune-thick-poha",
+        "path": "products/fortune-thick-poha.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 127590,
+        "source": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "rajdhani-fine-sooji-rava",
+        "path": "products/rajdhani-fine-sooji-rava.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 138916,
+        "source": "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "tata-sampann-unpolished-toor-dal",
+        "path": "products/tata-sampann-unpolished-toor-dal.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 112810,
+        "source": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "tata-sampann-moong-dal-split",
+        "path": "products/tata-sampann-moong-dal-split.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 142428,
+        "source": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "fortune-unpolished-chana-dal",
+        "path": "products/fortune-unpolished-chana-dal.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 257038,
+        "source": "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "sunil-kirana-rajma-chitra",
+        "path": "products/sunil-kirana-rajma-chitra.jpg",
+        "mimeType": "image/jpeg",
+        "sizeBytes": 4572499,
+        "source": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Chitra_Rajma_BNC.jpg"
+      },
+      {
+        "folder": "products",
+        "slug": "big-size-kabuli-chana",
+        "path": "products/big-size-kabuli-chana.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 37792,
+        "source": "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "amul-pure-desi-ghee",
+        "path": "products/amul-pure-desi-ghee.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 68474,
+        "source": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "fortune-kachi-ghani-mustard-oil",
+        "path": "products/fortune-kachi-ghani-mustard-oil.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 76436,
+        "source": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "fortune-sunlite-sunflower-oil",
+        "path": "products/fortune-sunlite-sunflower-oil.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 17952,
+        "source": "https://images.unsplash.com/photo-1528750997573-59b89d56f4f7?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "dhara-filtered-groundnut-oil",
+        "path": "products/dhara-filtered-groundnut-oil.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 138916,
+        "source": "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "everest-turmeric-haldi-powder",
+        "path": "products/everest-turmeric-haldi-powder.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 43320,
+        "source": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "everest-tikhalal-chilli-powder",
+        "path": "products/everest-tikhalal-chilli-powder.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 142428,
+        "source": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "tata-sampann-coriander-dhaniya-powder",
+        "path": "products/tata-sampann-coriander-dhaniya-powder.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 501098,
+        "source": "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "mdh-garam-masala-blend",
+        "path": "products/mdh-garam-masala-blend.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 328726,
+        "source": "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "sunil-kirana-select-whole-cumin-jeera",
+        "path": "products/sunil-kirana-select-whole-cumin-jeera.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 64558,
+        "source": "https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "tata-salt-vacuum-evaporated-iodised",
+        "path": "products/tata-salt-vacuum-evaporated-iodised.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 38382,
+        "source": "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "madhur-pure-hygienic-sugar",
+        "path": "products/madhur-pure-hygienic-sugar.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 63594,
+        "source": "https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "organic-desi-jaggery-gud-cubes",
+        "path": "products/organic-desi-jaggery-gud-cubes.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 82288,
+        "source": "https://images.unsplash.com/photo-1590736969955-71cc94801759?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "parle-g-gold-glucose-biscuits",
+        "path": "products/parle-g-gold-glucose-biscuits.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 143398,
+        "source": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "britannia-good-day-butter-cookies",
+        "path": "products/britannia-good-day-butter-cookies.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 244096,
+        "source": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "britannia-toastea-premium-wheat-rusk",
+        "path": "products/britannia-toastea-premium-wheat-rusk.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 198570,
+        "source": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "haldirams-nagpur-aloo-bhujia",
+        "path": "products/haldirams-nagpur-aloo-bhujia.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 37854,
+        "source": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "haldirams-khatta-meetha-mixture",
+        "path": "products/haldirams-khatta-meetha-mixture.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 59364,
+        "source": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "tata-tea-gold-leaf-dust-blend",
+        "path": "products/tata-tea-gold-leaf-dust-blend.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 199418,
+        "source": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "brooke-bond-red-label-tea",
+        "path": "products/brooke-bond-red-label-tea.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 54404,
+        "source": "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "nescafe-classic-instant-coffee",
+        "path": "products/nescafe-classic-instant-coffee.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 163780,
+        "source": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "amul-pasteurised-salted-butter",
+        "path": "products/amul-pasteurised-salted-butter.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 40784,
+        "source": "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "quaker-rolled-wholegrain-oats",
+        "path": "products/quaker-rolled-wholegrain-oats.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 47622,
+        "source": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "maggi-2-minute-masala-noodles",
+        "path": "products/maggi-2-minute-masala-noodles.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 93228,
+        "source": "https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "kissan-fresh-tomato-ketchup",
+        "path": "products/kissan-fresh-tomato-ketchup.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 42116,
+        "source": "https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "dettol-original-bathing-bar",
+        "path": "products/dettol-original-bathing-bar.jpg",
+        "mimeType": "image/jpeg",
+        "sizeBytes": 946524,
+        "source": "https://images.openbeautyfacts.org/images/products/000/005/015/8980/front_en.3.full.jpg"
+      },
+      {
+        "folder": "products",
+        "slug": "colgate-strong-teeth-toothpaste",
+        "path": "products/colgate-strong-teeth-toothpaste.jpg",
+        "mimeType": "image/jpeg",
+        "sizeBytes": 289846,
+        "source": "https://images.openbeautyfacts.org/images/products/890/131/476/5352/front_en.11.full.jpg"
+      },
+      {
+        "folder": "products",
+        "slug": "parachute-pure-coconut-hair-oil",
+        "path": "products/parachute-pure-coconut-hair-oil.jpg",
+        "mimeType": "image/jpeg",
+        "sizeBytes": 1016945,
+        "source": "https://images.openfoodfacts.org/images/products/890/108/810/2872/front_en.5.full.jpg"
+      },
+      {
+        "folder": "products",
+        "slug": "surf-excel-easy-wash-detergent",
+        "path": "products/surf-excel-easy-wash-detergent.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 40600,
+        "source": "https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "vim-lemon-dishwash-bar",
+        "path": "products/vim-lemon-dishwash-bar.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 59458,
+        "source": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "lizol-citrus-surface-cleaner",
+        "path": "products/lizol-citrus-surface-cleaner.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 102252,
+        "source": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "freshwrapp-aluminium-foil",
+        "path": "products/freshwrapp-aluminium-foil.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 82288,
+        "source": "https://images.unsplash.com/photo-1590736969955-71cc94801759?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "origami-kitchen-tissue-roll",
+        "path": "products/origami-kitchen-tissue-roll.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 34476,
+        "source": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "cycle-pure-agarbatti",
+        "path": "products/cycle-pure-agarbatti.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 113634,
+        "source": "https://images.unsplash.com/photo-1608889825205-eebdb9fc5806?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "campure-pure-camphor-tablets",
+        "path": "products/campure-pure-camphor-tablets.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 163780,
+        "source": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "himalaya-extra-moisturizing-baby-soap",
+        "path": "products/himalaya-extra-moisturizing-baby-soap.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 107212,
+        "source": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "folder": "products",
+        "slug": "pampers-gentle-wet-baby-wipes",
+        "path": "products/pampers-gentle-wet-baby-wipes.webp",
+        "mimeType": "image/webp",
+        "sizeBytes": 23644,
+        "source": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "reusedExisting": [],
+    "failed": []
+  },
+  "categories": {
+    "inserted": [],
+    "plannedInserts": [
+      {
+        "demoId": "rice-atta-grains",
+        "slug": "rice-atta-grains",
+        "imagePath": "categories/rice-atta-grains.webp",
+        "isActive": true,
+        "sortOrder": 1
+      },
+      {
+        "demoId": "dal-pulses",
+        "slug": "dal-pulses",
+        "imagePath": "categories/dal-pulses.webp",
+        "isActive": true,
+        "sortOrder": 2
+      },
+      {
+        "demoId": "cooking-oil-ghee",
+        "slug": "cooking-oil-ghee",
+        "imagePath": "categories/cooking-oil-ghee.webp",
+        "isActive": true,
+        "sortOrder": 3
+      },
+      {
+        "demoId": "spices-masalas",
+        "slug": "spices-masalas",
+        "imagePath": "categories/spices-masalas.webp",
+        "isActive": true,
+        "sortOrder": 4
+      },
+      {
+        "demoId": "salt-sugar-sweeteners",
+        "slug": "salt-sugar-sweeteners",
+        "imagePath": "categories/salt-sugar-sweeteners.webp",
+        "isActive": true,
+        "sortOrder": 5
+      },
+      {
+        "demoId": "biscuits-bakery",
+        "slug": "biscuits-bakery",
+        "imagePath": "categories/biscuits-bakery.webp",
+        "isActive": true,
+        "sortOrder": 6
+      },
+      {
+        "demoId": "snacks-namkeen",
+        "slug": "snacks-namkeen",
+        "imagePath": "categories/snacks-namkeen.webp",
+        "isActive": true,
+        "sortOrder": 7
+      },
+      {
+        "demoId": "tea-coffee-beverages",
+        "slug": "tea-coffee-beverages",
+        "imagePath": "categories/tea-coffee-beverages.webp",
+        "isActive": true,
+        "sortOrder": 8
+      },
+      {
+        "demoId": "dairy-breakfast",
+        "slug": "dairy-breakfast",
+        "imagePath": "categories/dairy-breakfast.webp",
+        "isActive": true,
+        "sortOrder": 9
+      },
+      {
+        "demoId": "packaged-instant-meals",
+        "slug": "packaged-instant-meals",
+        "imagePath": "categories/packaged-instant-meals.webp",
+        "isActive": true,
+        "sortOrder": 10
+      },
+      {
+        "demoId": "personal-care",
+        "slug": "personal-care",
+        "imagePath": "categories/personal-care.webp",
+        "isActive": true,
+        "sortOrder": 11
+      },
+      {
+        "demoId": "home-cleaning",
+        "slug": "home-cleaning",
+        "imagePath": "categories/home-cleaning.webp",
+        "isActive": true,
+        "sortOrder": 12
+      },
+      {
+        "demoId": "household-essentials",
+        "slug": "household-essentials",
+        "imagePath": "categories/household-essentials.webp",
+        "isActive": true,
+        "sortOrder": 13
+      },
+      {
+        "demoId": "pooja-festive-essentials",
+        "slug": "pooja-festive-essentials",
+        "imagePath": "categories/pooja-festive-essentials.webp",
+        "isActive": true,
+        "sortOrder": 14
+      },
+      {
+        "demoId": "baby-care",
+        "slug": "baby-care",
+        "imagePath": "categories/baby-care.webp",
+        "isActive": true,
+        "sortOrder": 15
+      }
+    ],
+    "skippedExisting": [],
+    "errors": []
+  },
+  "products": {
+    "inserted": [],
+    "plannedInserts": [
+      {
+        "demoId": "prod-atta-aashirvaad",
+        "slug": "aashirvaad-shudh-chakki-atta",
+        "categorySlug": "rice-atta-grains",
+        "imagePath": "products/aashirvaad-shudh-chakki-atta.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 1
+      },
+      {
+        "demoId": "prod-rice-daawat-rozana",
+        "slug": "daawat-rozana-basmati-rice",
+        "categorySlug": "rice-atta-grains",
+        "imagePath": "products/daawat-rozana-basmati-rice.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 2
+      },
+      {
+        "demoId": "prod-rice-india-gate",
+        "slug": "india-gate-feast-rozana-basmati-rice",
+        "categorySlug": "rice-atta-grains",
+        "imagePath": "products/india-gate-feast-rozana-basmati-rice.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 3
+      },
+      {
+        "demoId": "prod-rice-sona-masoori",
+        "slug": "sunil-kirana-select-sona-masoori-raw-rice",
+        "categorySlug": "rice-atta-grains",
+        "imagePath": "products/sunil-kirana-select-sona-masoori-raw-rice.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 4
+      },
+      {
+        "demoId": "prod-poha-thick",
+        "slug": "fortune-thick-poha",
+        "categorySlug": "rice-atta-grains",
+        "imagePath": "products/fortune-thick-poha.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 5
+      },
+      {
+        "demoId": "prod-sooji-rava",
+        "slug": "rajdhani-fine-sooji-rava",
+        "categorySlug": "rice-atta-grains",
+        "imagePath": "products/rajdhani-fine-sooji-rava.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 6
+      },
+      {
+        "demoId": "prod-dal-toor-sampann",
+        "slug": "tata-sampann-unpolished-toor-dal",
+        "categorySlug": "dal-pulses",
+        "imagePath": "products/tata-sampann-unpolished-toor-dal.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 7
+      },
+      {
+        "demoId": "prod-dal-moong-dhuli",
+        "slug": "tata-sampann-moong-dal-split",
+        "categorySlug": "dal-pulses",
+        "imagePath": "products/tata-sampann-moong-dal-split.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 8
+      },
+      {
+        "demoId": "prod-dal-chana",
+        "slug": "fortune-unpolished-chana-dal",
+        "categorySlug": "dal-pulses",
+        "imagePath": "products/fortune-unpolished-chana-dal.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 9
+      },
+      {
+        "demoId": "prod-rajma-chitra",
+        "slug": "sunil-kirana-rajma-chitra",
+        "categorySlug": "dal-pulses",
+        "imagePath": "products/sunil-kirana-rajma-chitra.jpg",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 10
+      },
+      {
+        "demoId": "prod-kabuli-chana",
+        "slug": "big-size-kabuli-chana",
+        "categorySlug": "dal-pulses",
+        "imagePath": "products/big-size-kabuli-chana.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 11
+      },
+      {
+        "demoId": "prod-ghee-amul-pure",
+        "slug": "amul-pure-desi-ghee",
+        "categorySlug": "cooking-oil-ghee",
+        "imagePath": "products/amul-pure-desi-ghee.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 12
+      },
+      {
+        "demoId": "prod-oil-fortune-mustard",
+        "slug": "fortune-kachi-ghani-mustard-oil",
+        "categorySlug": "cooking-oil-ghee",
+        "imagePath": "products/fortune-kachi-ghani-mustard-oil.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 13
+      },
+      {
+        "demoId": "prod-oil-sunflower-fortune",
+        "slug": "fortune-sunlite-sunflower-oil",
+        "categorySlug": "cooking-oil-ghee",
+        "imagePath": "products/fortune-sunlite-sunflower-oil.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 14
+      },
+      {
+        "demoId": "prod-oil-dhara-groundnut",
+        "slug": "dhara-filtered-groundnut-oil",
+        "categorySlug": "cooking-oil-ghee",
+        "imagePath": "products/dhara-filtered-groundnut-oil.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 15
+      },
+      {
+        "demoId": "prod-spice-everest-haldi",
+        "slug": "everest-turmeric-haldi-powder",
+        "categorySlug": "spices-masalas",
+        "imagePath": "products/everest-turmeric-haldi-powder.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 16
+      },
+      {
+        "demoId": "prod-spice-everest-tikhalal",
+        "slug": "everest-tikhalal-chilli-powder",
+        "categorySlug": "spices-masalas",
+        "imagePath": "products/everest-tikhalal-chilli-powder.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 17
+      },
+      {
+        "demoId": "prod-spice-dhaniya-tata",
+        "slug": "tata-sampann-coriander-dhaniya-powder",
+        "categorySlug": "spices-masalas",
+        "imagePath": "products/tata-sampann-coriander-dhaniya-powder.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 18
+      },
+      {
+        "demoId": "prod-spice-mdh-garam-masala",
+        "slug": "mdh-garam-masala-blend",
+        "categorySlug": "spices-masalas",
+        "imagePath": "products/mdh-garam-masala-blend.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 19
+      },
+      {
+        "demoId": "prod-whole-jeera",
+        "slug": "sunil-kirana-select-whole-cumin-jeera",
+        "categorySlug": "spices-masalas",
+        "imagePath": "products/sunil-kirana-select-whole-cumin-jeera.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 20
+      },
+      {
+        "demoId": "prod-salt-tata-vacuum",
+        "slug": "tata-salt-vacuum-evaporated-iodised",
+        "categorySlug": "salt-sugar-sweeteners",
+        "imagePath": "products/tata-salt-vacuum-evaporated-iodised.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 21
+      },
+      {
+        "demoId": "prod-sugar-madhur",
+        "slug": "madhur-pure-hygienic-sugar",
+        "categorySlug": "salt-sugar-sweeteners",
+        "imagePath": "products/madhur-pure-hygienic-sugar.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 22
+      },
+      {
+        "demoId": "prod-jaggery-desi-gud",
+        "slug": "organic-desi-jaggery-gud-cubes",
+        "categorySlug": "salt-sugar-sweeteners",
+        "imagePath": "products/organic-desi-jaggery-gud-cubes.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 23
+      },
+      {
+        "demoId": "prod-biscuit-parle-g",
+        "slug": "parle-g-gold-glucose-biscuits",
+        "categorySlug": "biscuits-bakery",
+        "imagePath": "products/parle-g-gold-glucose-biscuits.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 24
+      },
+      {
+        "demoId": "prod-biscuit-good-day",
+        "slug": "britannia-good-day-butter-cookies",
+        "categorySlug": "biscuits-bakery",
+        "imagePath": "products/britannia-good-day-butter-cookies.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 25
+      },
+      {
+        "demoId": "prod-rusk-britannia",
+        "slug": "britannia-toastea-premium-wheat-rusk",
+        "categorySlug": "biscuits-bakery",
+        "imagePath": "products/britannia-toastea-premium-wheat-rusk.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 26
+      },
+      {
+        "demoId": "prod-namkeen-aloo-bhujia",
+        "slug": "haldirams-nagpur-aloo-bhujia",
+        "categorySlug": "snacks-namkeen",
+        "imagePath": "products/haldirams-nagpur-aloo-bhujia.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 27
+      },
+      {
+        "demoId": "prod-namkeen-khatta-meetha",
+        "slug": "haldirams-khatta-meetha-mixture",
+        "categorySlug": "snacks-namkeen",
+        "imagePath": "products/haldirams-khatta-meetha-mixture.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 28
+      },
+      {
+        "demoId": "prod-tea-tata-gold",
+        "slug": "tata-tea-gold-leaf-dust-blend",
+        "categorySlug": "tea-coffee-beverages",
+        "imagePath": "products/tata-tea-gold-leaf-dust-blend.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 29
+      },
+      {
+        "demoId": "prod-tea-red-label",
+        "slug": "brooke-bond-red-label-tea",
+        "categorySlug": "tea-coffee-beverages",
+        "imagePath": "products/brooke-bond-red-label-tea.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 30
+      },
+      {
+        "demoId": "prod-coffee-nescafe-classic",
+        "slug": "nescafe-classic-instant-coffee",
+        "categorySlug": "tea-coffee-beverages",
+        "imagePath": "products/nescafe-classic-instant-coffee.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 31
+      },
+      {
+        "demoId": "prod-amul-butter",
+        "slug": "amul-pasteurised-salted-butter",
+        "categorySlug": "dairy-breakfast",
+        "imagePath": "products/amul-pasteurised-salted-butter.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 32
+      },
+      {
+        "demoId": "prod-quaker-oats",
+        "slug": "quaker-rolled-wholegrain-oats",
+        "categorySlug": "dairy-breakfast",
+        "imagePath": "products/quaker-rolled-wholegrain-oats.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 33
+      },
+      {
+        "demoId": "prod-maggi-noodles",
+        "slug": "maggi-2-minute-masala-noodles",
+        "categorySlug": "packaged-instant-meals",
+        "imagePath": "products/maggi-2-minute-masala-noodles.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 34
+      },
+      {
+        "demoId": "prod-kissan-ketchup",
+        "slug": "kissan-fresh-tomato-ketchup",
+        "categorySlug": "packaged-instant-meals",
+        "imagePath": "products/kissan-fresh-tomato-ketchup.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 35
+      },
+      {
+        "demoId": "prod-soap-dettol",
+        "slug": "dettol-original-bathing-bar",
+        "categorySlug": "personal-care",
+        "imagePath": "products/dettol-original-bathing-bar.jpg",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 36
+      },
+      {
+        "demoId": "prod-colgate-strong-teeth",
+        "slug": "colgate-strong-teeth-toothpaste",
+        "categorySlug": "personal-care",
+        "imagePath": "products/colgate-strong-teeth-toothpaste.jpg",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 37
+      },
+      {
+        "demoId": "prod-hair-oil-parachute",
+        "slug": "parachute-pure-coconut-hair-oil",
+        "categorySlug": "personal-care",
+        "imagePath": "products/parachute-pure-coconut-hair-oil.jpg",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 38
+      },
+      {
+        "demoId": "prod-clean-surf-excel",
+        "slug": "surf-excel-easy-wash-detergent",
+        "categorySlug": "home-cleaning",
+        "imagePath": "products/surf-excel-easy-wash-detergent.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 39
+      },
+      {
+        "demoId": "prod-clean-vim-bar",
+        "slug": "vim-lemon-dishwash-bar",
+        "categorySlug": "home-cleaning",
+        "imagePath": "products/vim-lemon-dishwash-bar.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 40
+      },
+      {
+        "demoId": "prod-clean-lizol",
+        "slug": "lizol-citrus-surface-cleaner",
+        "categorySlug": "home-cleaning",
+        "imagePath": "products/lizol-citrus-surface-cleaner.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 41
+      },
+      {
+        "demoId": "prod-foil-freshwrapp",
+        "slug": "freshwrapp-aluminium-foil",
+        "categorySlug": "household-essentials",
+        "imagePath": "products/freshwrapp-aluminium-foil.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 42
+      },
+      {
+        "demoId": "prod-tissue-origami",
+        "slug": "origami-kitchen-tissue-roll",
+        "categorySlug": "household-essentials",
+        "imagePath": "products/origami-kitchen-tissue-roll.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 43
+      },
+      {
+        "demoId": "prod-pooja-cycle-agarbatti",
+        "slug": "cycle-pure-agarbatti",
+        "categorySlug": "pooja-festive-essentials",
+        "imagePath": "products/cycle-pure-agarbatti.webp",
+        "isFeatured": true,
+        "isActive": true,
+        "sortOrder": 44
+      },
+      {
+        "demoId": "prod-pooja-campure",
+        "slug": "campure-pure-camphor-tablets",
+        "categorySlug": "pooja-festive-essentials",
+        "imagePath": "products/campure-pure-camphor-tablets.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 45
+      },
+      {
+        "demoId": "prod-baby-himalaya-soap",
+        "slug": "himalaya-extra-moisturizing-baby-soap",
+        "categorySlug": "baby-care",
+        "imagePath": "products/himalaya-extra-moisturizing-baby-soap.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 46
+      },
+      {
+        "demoId": "prod-baby-wipes-pampers",
+        "slug": "pampers-gentle-wet-baby-wipes",
+        "categorySlug": "baby-care",
+        "imagePath": "products/pampers-gentle-wet-baby-wipes.webp",
+        "isFeatured": false,
+        "isActive": true,
+        "sortOrder": 47
+      }
+    ],
+    "skippedExisting": [],
+    "errors": []
+  }
+}

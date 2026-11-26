@@ -55,7 +55,7 @@ export async function uploadProductImage(
   folder: "products" | "categories" = "products"
 ): Promise<{ path: string; publicUrl: string }> {
   if (!isSupabaseConfigured()) {
-    throw new Error("Supabase is not configured. Please configure your .env file.");
+    throw new Error("Supabase is not configured. Please configure your .env.local file.");
   }
 
   const validation = validateImageFile(file);

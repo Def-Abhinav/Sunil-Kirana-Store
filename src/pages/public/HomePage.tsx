@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Navbar } from "../../components/common/Navbar";
 import { HeroSection } from "../../components/home/HeroSection";
 import { CategorySection } from "../../components/home/CategorySection";
@@ -16,7 +16,7 @@ import { getPublicProducts } from "../../services/productService";
 import { getPublicCategories } from "../../services/categoryService";
 import { isSupabaseConfigured } from "../../lib/supabase";
 import { Product, Category, EnquiryListItem } from "../../types";
-import { Check, ClipboardList, AlertCircle, Database } from "lucide-react";
+import { Check, ClipboardList, Database, X } from "lucide-react";
 
 export const HomePage: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -41,6 +41,15 @@ export const HomePage: React.FC = () => {
 
   // Toast feedback state
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -58,7 +67,7 @@ export const HomePage: React.FC = () => {
 
       if (!isSupabaseConfigured()) {
         setDbError(
-          "Supabase database connection is not configured. Please add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env file to enable live database browsing."
+          "Supabase database connection is not configured. Please add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env.local file to enable live database browsing."
         );
         setLoading(false);
         return;
@@ -116,11 +125,14 @@ export const HomePage: React.FC = () => {
       }
     });
 
-    // Show toast
+    // Show compact auto-dismissing toast
     setToastMessage(`Added "${product.name}" (${packSize}) to your Grocery List`);
-    setTimeout(() => {
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
       setToastMessage(null);
-    }, 3000);
+    }, 3500);
   };
 
   // Update item quantity in drawer
@@ -162,24 +174,42 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream-100 text-charcoal-900 selection:bg-forest-800 selection:text-cream-100 font-sans">
-      {/* Toast Notification */}
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-cream-100 text-charcoal-900 selection:bg-forest-800 selection:text-cream-100 font-sans">
+      {/* Compact Dismissible Toast Notification */}
       {toastMessage && (
         <aside
+          role="status"
+          aria-live="polite"
           aria-label="Notifications"
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-forest-950 text-white px-4 py-3 rounded-2xl shadow-soft-lg flex items-center gap-3 border border-forest-800 text-xs sm:text-sm animate-in fade-in slide-in-from-bottom-3 duration-200"
+          className="fixed bottom-20 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md z-50 bg-forest-950 text-white px-3.5 py-2.5 rounded-2xl shadow-soft-lg flex items-center justify-between gap-2.5 border border-forest-800 text-xs sm:text-sm"
         >
-          <div className="w-5 h-5 rounded-full bg-fresh/20 text-fresh flex items-center justify-center flex-shrink-0">
-            <Check className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-5 h-5 rounded-full bg-fresh/20 text-fresh flex items-center justify-center shrink-0">
+              <Check className="w-3.5 h-3.5" />
+            </div>
+            <span className="font-medium text-cream-100 truncate">{toastMessage}</span>
           </div>
-          <span className="font-medium text-cream-100">{toastMessage}</span>
-          <button
-            onClick={() => setIsEnquiryDrawerOpen(true)}
-            className="ml-2 font-bold text-mango-300 hover:text-mango-200 underline flex items-center gap-1"
-          >
-            <ClipboardList className="w-3.5 h-3.5" />
-            <span>View List</span>
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setToastMessage(null);
+                setIsEnquiryDrawerOpen(true);
+              }}
+              className="font-bold text-mango-300 hover:text-mango-200 underline inline-flex items-center gap-1 whitespace-nowrap px-1.5 py-0.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-mango-400"
+            >
+              <ClipboardList className="w-3.5 h-3.5" />
+              <span>View</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setToastMessage(null)}
+              className="p-1 rounded-lg text-cream-200/80 hover:text-white hover:bg-forest-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mango-400"
+              aria-label="Dismiss notification"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </aside>
       )}
 
@@ -193,7 +223,7 @@ export const HomePage: React.FC = () => {
             <div className="flex items-center gap-2">
               <Database className="w-4 h-4 text-mango-400 flex-shrink-0" />
               <span>
-                <strong>Database Setup Notice:</strong> Supabase credentials are not configured in <code className="bg-forest-900 px-1 py-0.5 rounded font-mono text-[11px]">.env</code>.
+                <strong>Database Setup Notice:</strong> Supabase credentials are not configured in <code className="bg-forest-900 px-1 py-0.5 rounded font-mono text-[11px]">.env.local</code>.
               </span>
             </div>
             <a

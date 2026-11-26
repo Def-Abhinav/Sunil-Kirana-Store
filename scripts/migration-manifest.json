@@ -1,0 +1,489 @@
+{
+  "generatedAt": "2026-11-26T00:00:05.078Z",
+  "mode": "live",
+  "categories": [
+    {
+      "demoId": "rice-atta-grains",
+      "slug": "rice-atta-grains",
+      "supabaseId": "d7b628f4-ab83-4c49-acf6-2096cafb3137",
+      "imagePath": "categories/rice-atta-grains.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "dal-pulses",
+      "slug": "dal-pulses",
+      "supabaseId": "8e894a38-5982-4242-af12-a74adf2100ad",
+      "imagePath": "categories/dal-pulses.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "cooking-oil-ghee",
+      "slug": "cooking-oil-ghee",
+      "supabaseId": "383be3f9-ee11-41f1-92e2-cc7285d0767f",
+      "imagePath": "categories/cooking-oil-ghee.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "spices-masalas",
+      "slug": "spices-masalas",
+      "supabaseId": "389f2f4c-cde2-4159-836d-d6748ea65a89",
+      "imagePath": "categories/spices-masalas.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "salt-sugar-sweeteners",
+      "slug": "salt-sugar-sweeteners",
+      "supabaseId": "e7a4268f-db34-448a-8732-bd09a3004a07",
+      "imagePath": "categories/salt-sugar-sweeteners.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "biscuits-bakery",
+      "slug": "biscuits-bakery",
+      "supabaseId": "4dee5afb-1cc3-4477-82f3-fc64e5910e20",
+      "imagePath": "categories/biscuits-bakery.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "snacks-namkeen",
+      "slug": "snacks-namkeen",
+      "supabaseId": "3272b5df-abdf-4776-bc02-0933ac9a8995",
+      "imagePath": "categories/snacks-namkeen.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "tea-coffee-beverages",
+      "slug": "tea-coffee-beverages",
+      "supabaseId": "6ddca94e-db8c-468d-95b7-82b8f64c9a5f",
+      "imagePath": "categories/tea-coffee-beverages.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "dairy-breakfast",
+      "slug": "dairy-breakfast",
+      "supabaseId": "c33cc373-f7e7-4626-8202-8ea7fcad407d",
+      "imagePath": "categories/dairy-breakfast.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "packaged-instant-meals",
+      "slug": "packaged-instant-meals",
+      "supabaseId": "732a859d-030d-4076-9793-fd4d1e455c9a",
+      "imagePath": "categories/packaged-instant-meals.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "personal-care",
+      "slug": "personal-care",
+      "supabaseId": "917b5e7f-5e74-4f53-a0ba-347ec65caf0f",
+      "imagePath": "categories/personal-care.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "home-cleaning",
+      "slug": "home-cleaning",
+      "supabaseId": "d0787329-380e-4145-b699-1a8d145941da",
+      "imagePath": "categories/home-cleaning.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "household-essentials",
+      "slug": "household-essentials",
+      "supabaseId": "1d1610e2-0aba-4514-99a6-68d771a35006",
+      "imagePath": "categories/household-essentials.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "pooja-festive-essentials",
+      "slug": "pooja-festive-essentials",
+      "supabaseId": "df0cf411-4c3a-4323-a94e-aeca9a648114",
+      "imagePath": "categories/pooja-festive-essentials.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "baby-care",
+      "slug": "baby-care",
+      "supabaseId": "0a843422-287a-4966-8ce6-efbd1d3c3a7c",
+      "imagePath": "categories/baby-care.webp",
+      "status": "inserted"
+    }
+  ],
+  "products": [
+    {
+      "demoId": "prod-atta-aashirvaad",
+      "slug": "aashirvaad-shudh-chakki-atta",
+      "supabaseId": "b674c6c6-ab2b-4692-a988-0082d6e623e2",
+      "categoryId": "d7b628f4-ab83-4c49-acf6-2096cafb3137",
+      "imagePath": "products/aashirvaad-shudh-chakki-atta.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-rice-daawat-rozana",
+      "slug": "daawat-rozana-basmati-rice",
+      "supabaseId": "07124b05-868f-4e9d-8246-dc7a8d81c5b0",
+      "categoryId": "d7b628f4-ab83-4c49-acf6-2096cafb3137",
+      "imagePath": "products/daawat-rozana-basmati-rice.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-rice-india-gate",
+      "slug": "india-gate-feast-rozana-basmati-rice",
+      "supabaseId": "5e1d6a96-3003-4b51-b8c5-14f704863a55",
+      "categoryId": "d7b628f4-ab83-4c49-acf6-2096cafb3137",
+      "imagePath": "products/india-gate-feast-rozana-basmati-rice.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-rice-sona-masoori",
+      "slug": "sunil-kirana-select-sona-masoori-raw-rice",
+      "supabaseId": "b632da35-d615-44bf-8ac1-0197aac0d9e0",
+      "categoryId": "d7b628f4-ab83-4c49-acf6-2096cafb3137",
+      "imagePath": "products/sunil-kirana-select-sona-masoori-raw-rice.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-poha-thick",
+      "slug": "fortune-thick-poha",
+      "supabaseId": "b4dfaf71-8ac1-4b4f-a340-92fc9806cc0d",
+      "categoryId": "d7b628f4-ab83-4c49-acf6-2096cafb3137",
+      "imagePath": "products/fortune-thick-poha.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-sooji-rava",
+      "slug": "rajdhani-fine-sooji-rava",
+      "supabaseId": "5dc3f84d-f8af-4ada-8251-291b3f7db2f2",
+      "categoryId": "d7b628f4-ab83-4c49-acf6-2096cafb3137",
+      "imagePath": "products/rajdhani-fine-sooji-rava.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-dal-toor-sampann",
+      "slug": "tata-sampann-unpolished-toor-dal",
+      "supabaseId": "2b4fd93d-390d-4efa-a45a-691ab6255874",
+      "categoryId": "8e894a38-5982-4242-af12-a74adf2100ad",
+      "imagePath": "products/tata-sampann-unpolished-toor-dal.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-dal-moong-dhuli",
+      "slug": "tata-sampann-moong-dal-split",
+      "supabaseId": "8b22d54d-8804-44b4-bb9f-7971768f76f3",
+      "categoryId": "8e894a38-5982-4242-af12-a74adf2100ad",
+      "imagePath": "products/tata-sampann-moong-dal-split.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-dal-chana",
+      "slug": "fortune-unpolished-chana-dal",
+      "supabaseId": "7085a41b-29e1-4768-8382-d6dcc197cffe",
+      "categoryId": "8e894a38-5982-4242-af12-a74adf2100ad",
+      "imagePath": "products/fortune-unpolished-chana-dal.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-rajma-chitra",
+      "slug": "sunil-kirana-rajma-chitra",
+      "supabaseId": "b06e6dc0-30b9-42dc-8e9b-88c023e2bc14",
+      "categoryId": "8e894a38-5982-4242-af12-a74adf2100ad",
+      "imagePath": "products/sunil-kirana-rajma-chitra.jpg",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-kabuli-chana",
+      "slug": "big-size-kabuli-chana",
+      "supabaseId": "aef4df37-b70b-49ee-9df9-97f32b7c0bd0",
+      "categoryId": "8e894a38-5982-4242-af12-a74adf2100ad",
+      "imagePath": "products/big-size-kabuli-chana.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-ghee-amul-pure",
+      "slug": "amul-pure-desi-ghee",
+      "supabaseId": "f18a6dc9-3c69-4e4e-8f8d-946c50f9f5e9",
+      "categoryId": "383be3f9-ee11-41f1-92e2-cc7285d0767f",
+      "imagePath": "products/amul-pure-desi-ghee.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-oil-fortune-mustard",
+      "slug": "fortune-kachi-ghani-mustard-oil",
+      "supabaseId": "15b2e876-991f-4689-bbbd-343c3f612c6e",
+      "categoryId": "383be3f9-ee11-41f1-92e2-cc7285d0767f",
+      "imagePath": "products/fortune-kachi-ghani-mustard-oil.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-oil-sunflower-fortune",
+      "slug": "fortune-sunlite-sunflower-oil",
+      "supabaseId": "7a37bced-617d-423a-bb9a-f446629c9b69",
+      "categoryId": "383be3f9-ee11-41f1-92e2-cc7285d0767f",
+      "imagePath": "products/fortune-sunlite-sunflower-oil.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-oil-dhara-groundnut",
+      "slug": "dhara-filtered-groundnut-oil",
+      "supabaseId": "8dbfb0e6-17fb-4fff-ab3b-0266d3749e13",
+      "categoryId": "383be3f9-ee11-41f1-92e2-cc7285d0767f",
+      "imagePath": "products/dhara-filtered-groundnut-oil.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-spice-everest-haldi",
+      "slug": "everest-turmeric-haldi-powder",
+      "supabaseId": "59688fc1-dbf9-4301-93ae-b046dd12c265",
+      "categoryId": "389f2f4c-cde2-4159-836d-d6748ea65a89",
+      "imagePath": "products/everest-turmeric-haldi-powder.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-spice-everest-tikhalal",
+      "slug": "everest-tikhalal-chilli-powder",
+      "supabaseId": "aa3e91cd-9baa-45a7-92c9-a1951e0af501",
+      "categoryId": "389f2f4c-cde2-4159-836d-d6748ea65a89",
+      "imagePath": "products/everest-tikhalal-chilli-powder.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-spice-dhaniya-tata",
+      "slug": "tata-sampann-coriander-dhaniya-powder",
+      "supabaseId": "ab3a310c-a869-4642-94da-b2b177e2df09",
+      "categoryId": "389f2f4c-cde2-4159-836d-d6748ea65a89",
+      "imagePath": "products/tata-sampann-coriander-dhaniya-powder.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-spice-mdh-garam-masala",
+      "slug": "mdh-garam-masala-blend",
+      "supabaseId": "57d02940-e03c-4dc8-9574-abe3a79969dc",
+      "categoryId": "389f2f4c-cde2-4159-836d-d6748ea65a89",
+      "imagePath": "products/mdh-garam-masala-blend.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-whole-jeera",
+      "slug": "sunil-kirana-select-whole-cumin-jeera",
+      "supabaseId": "9bdc9f30-d495-451c-96df-d17d57dcae77",
+      "categoryId": "389f2f4c-cde2-4159-836d-d6748ea65a89",
+      "imagePath": "products/sunil-kirana-select-whole-cumin-jeera.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-salt-tata-vacuum",
+      "slug": "tata-salt-vacuum-evaporated-iodised",
+      "supabaseId": "deb3efc3-1718-4a35-9471-d730f45538d2",
+      "categoryId": "e7a4268f-db34-448a-8732-bd09a3004a07",
+      "imagePath": "products/tata-salt-vacuum-evaporated-iodised.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-sugar-madhur",
+      "slug": "madhur-pure-hygienic-sugar",
+      "supabaseId": "8d37abe4-c2bb-44e9-b926-0e25844f93c5",
+      "categoryId": "e7a4268f-db34-448a-8732-bd09a3004a07",
+      "imagePath": "products/madhur-pure-hygienic-sugar.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-jaggery-desi-gud",
+      "slug": "organic-desi-jaggery-gud-cubes",
+      "supabaseId": "711a14b2-4edb-4120-aaae-d45e4263eda2",
+      "categoryId": "e7a4268f-db34-448a-8732-bd09a3004a07",
+      "imagePath": "products/organic-desi-jaggery-gud-cubes.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-biscuit-parle-g",
+      "slug": "parle-g-gold-glucose-biscuits",
+      "supabaseId": "36d1be0e-443f-4a06-8992-0f29024ce1e8",
+      "categoryId": "4dee5afb-1cc3-4477-82f3-fc64e5910e20",
+      "imagePath": "products/parle-g-gold-glucose-biscuits.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-biscuit-good-day",
+      "slug": "britannia-good-day-butter-cookies",
+      "supabaseId": "f624fe95-063c-4cfc-8b10-0e4e1f83d789",
+      "categoryId": "4dee5afb-1cc3-4477-82f3-fc64e5910e20",
+      "imagePath": "products/britannia-good-day-butter-cookies.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-rusk-britannia",
+      "slug": "britannia-toastea-premium-wheat-rusk",
+      "supabaseId": "de3b59c4-154f-492a-9813-389fca4269a0",
+      "categoryId": "4dee5afb-1cc3-4477-82f3-fc64e5910e20",
+      "imagePath": "products/britannia-toastea-premium-wheat-rusk.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-namkeen-aloo-bhujia",
+      "slug": "haldirams-nagpur-aloo-bhujia",
+      "supabaseId": "5e1fb739-163e-4543-a94e-28dba7250e04",
+      "categoryId": "3272b5df-abdf-4776-bc02-0933ac9a8995",
+      "imagePath": "products/haldirams-nagpur-aloo-bhujia.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-namkeen-khatta-meetha",
+      "slug": "haldirams-khatta-meetha-mixture",
+      "supabaseId": "0355b16b-d8a4-4bb6-8348-c21abc3b0412",
+      "categoryId": "3272b5df-abdf-4776-bc02-0933ac9a8995",
+      "imagePath": "products/haldirams-khatta-meetha-mixture.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-tea-tata-gold",
+      "slug": "tata-tea-gold-leaf-dust-blend",
+      "supabaseId": "079fc442-0521-475d-842d-525f9fb0d0ae",
+      "categoryId": "6ddca94e-db8c-468d-95b7-82b8f64c9a5f",
+      "imagePath": "products/tata-tea-gold-leaf-dust-blend.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-tea-red-label",
+      "slug": "brooke-bond-red-label-tea",
+      "supabaseId": "e9dee47e-2a47-402b-8a81-6ccb38dd9641",
+      "categoryId": "6ddca94e-db8c-468d-95b7-82b8f64c9a5f",
+      "imagePath": "products/brooke-bond-red-label-tea.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-coffee-nescafe-classic",
+      "slug": "nescafe-classic-instant-coffee",
+      "supabaseId": "7ea6e2a1-8740-49ca-bbbb-78978f5b6e96",
+      "categoryId": "6ddca94e-db8c-468d-95b7-82b8f64c9a5f",
+      "imagePath": "products/nescafe-classic-instant-coffee.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-amul-butter",
+      "slug": "amul-pasteurised-salted-butter",
+      "supabaseId": "abcc6044-af52-4dd9-bdc4-601a7db9413e",
+      "categoryId": "c33cc373-f7e7-4626-8202-8ea7fcad407d",
+      "imagePath": "products/amul-pasteurised-salted-butter.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-quaker-oats",
+      "slug": "quaker-rolled-wholegrain-oats",
+      "supabaseId": "96d844ef-8d81-4830-9ba5-be0334bd5e60",
+      "categoryId": "c33cc373-f7e7-4626-8202-8ea7fcad407d",
+      "imagePath": "products/quaker-rolled-wholegrain-oats.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-maggi-noodles",
+      "slug": "maggi-2-minute-masala-noodles",
+      "supabaseId": "658ca648-6407-40ca-935c-6c633eadd9d2",
+      "categoryId": "732a859d-030d-4076-9793-fd4d1e455c9a",
+      "imagePath": "products/maggi-2-minute-masala-noodles.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-kissan-ketchup",
+      "slug": "kissan-fresh-tomato-ketchup",
+      "supabaseId": "f571d9ec-f09e-420d-a1ee-1ad2e29e398f",
+      "categoryId": "732a859d-030d-4076-9793-fd4d1e455c9a",
+      "imagePath": "products/kissan-fresh-tomato-ketchup.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-soap-dettol",
+      "slug": "dettol-original-bathing-bar",
+      "supabaseId": "a5bcc5e4-9bd4-4ca6-a910-a95042c1c31a",
+      "categoryId": "917b5e7f-5e74-4f53-a0ba-347ec65caf0f",
+      "imagePath": "products/dettol-original-bathing-bar.jpg",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-colgate-strong-teeth",
+      "slug": "colgate-strong-teeth-toothpaste",
+      "supabaseId": "35e40c71-80bb-48dc-b391-8565cfb4be99",
+      "categoryId": "917b5e7f-5e74-4f53-a0ba-347ec65caf0f",
+      "imagePath": "products/colgate-strong-teeth-toothpaste.jpg",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-hair-oil-parachute",
+      "slug": "parachute-pure-coconut-hair-oil",
+      "supabaseId": "756a5c3e-631f-4958-aa9f-27046c813997",
+      "categoryId": "917b5e7f-5e74-4f53-a0ba-347ec65caf0f",
+      "imagePath": "products/parachute-pure-coconut-hair-oil.jpg",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-clean-surf-excel",
+      "slug": "surf-excel-easy-wash-detergent",
+      "supabaseId": "9f5406aa-c455-4bb6-822e-c03b707e4b21",
+      "categoryId": "d0787329-380e-4145-b699-1a8d145941da",
+      "imagePath": "products/surf-excel-easy-wash-detergent.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-clean-vim-bar",
+      "slug": "vim-lemon-dishwash-bar",
+      "supabaseId": "dba1a7fb-5188-4e04-ac02-c43646376640",
+      "categoryId": "d0787329-380e-4145-b699-1a8d145941da",
+      "imagePath": "products/vim-lemon-dishwash-bar.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-clean-lizol",
+      "slug": "lizol-citrus-surface-cleaner",
+      "supabaseId": "881017b4-5e17-4d77-9721-fdf8b2cd7c14",
+      "categoryId": "d0787329-380e-4145-b699-1a8d145941da",
+      "imagePath": "products/lizol-citrus-surface-cleaner.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-foil-freshwrapp",
+      "slug": "freshwrapp-aluminium-foil",
+      "supabaseId": "3f511b75-a43e-4ca8-bea9-cfa7345a409f",
+      "categoryId": "1d1610e2-0aba-4514-99a6-68d771a35006",
+      "imagePath": "products/freshwrapp-aluminium-foil.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-tissue-origami",
+      "slug": "origami-kitchen-tissue-roll",
+      "supabaseId": "3d9a9eb7-5fb2-4b4a-9f20-17faec9d4d33",
+      "categoryId": "1d1610e2-0aba-4514-99a6-68d771a35006",
+      "imagePath": "products/origami-kitchen-tissue-roll.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-pooja-cycle-agarbatti",
+      "slug": "cycle-pure-agarbatti",
+      "supabaseId": "e408e175-882e-4503-841a-c57e12db6593",
+      "categoryId": "df0cf411-4c3a-4323-a94e-aeca9a648114",
+      "imagePath": "products/cycle-pure-agarbatti.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-pooja-campure",
+      "slug": "campure-pure-camphor-tablets",
+      "supabaseId": "4ec32405-043f-4323-8b4e-062d9a32332b",
+      "categoryId": "df0cf411-4c3a-4323-a94e-aeca9a648114",
+      "imagePath": "products/campure-pure-camphor-tablets.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-baby-himalaya-soap",
+      "slug": "himalaya-extra-moisturizing-baby-soap",
+      "supabaseId": "5d5bd56c-9492-4930-8a1a-64ff2f0b6459",
+      "categoryId": "0a843422-287a-4966-8ce6-efbd1d3c3a7c",
+      "imagePath": "products/himalaya-extra-moisturizing-baby-soap.webp",
+      "status": "inserted"
+    },
+    {
+      "demoId": "prod-baby-wipes-pampers",
+      "slug": "pampers-gentle-wet-baby-wipes",
+      "supabaseId": "5d23a5b6-7d7f-4014-8658-50f7f186fa69",
+      "categoryId": "0a843422-287a-4966-8ce6-efbd1d3c3a7c",
+      "imagePath": "products/pampers-gentle-wet-baby-wipes.webp",
+      "status": "inserted"
+    }
+  ]
+}

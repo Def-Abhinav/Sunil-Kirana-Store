@@ -43,8 +43,8 @@ export const STORE_CONFIG: StoreConfig = {
 
   // WhatsApp number in international format without '+' or spaces
   // Default is configured for easy demonstration. Replace with actual store WhatsApp number before production launch.
-  whatsappNumber: "919876543210",
-  displayPhone: "+91 98765 43210",
+  whatsappNumber: "9196215 01771",
+  displayPhone: "+91 96215 01771",
   email: "[EMAIL_ADDRESS]",
 
   address: {
