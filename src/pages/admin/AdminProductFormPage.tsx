@@ -188,11 +188,11 @@ export const AdminProductFormPage: React.FC = () => {
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h1 className="text-xl sm:text-2xl font-black text-forest-950 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-charcoal-900 tracking-tight">
               {isEditing ? `Edit Product: ${name || "Item"}` : "Add New Grocery Product"}
             </h1>
             <p className="text-xs text-charcoal-700 mt-0.5">
-              Fill in the grocery details below. Real-time updates appear on the storefront.
+              Fill in the grocery details below. Changes publish directly to Supabase.
             </p>
           </div>
         </div>
@@ -207,16 +207,16 @@ export const AdminProductFormPage: React.FC = () => {
 
       {/* Success Notification */}
       {successMessage && (
-        <div className="bg-forest-100 border border-forest-300 rounded-2xl p-4 text-xs sm:text-sm text-fresh font-bold flex items-center gap-3 animate-in fade-in duration-200">
-          <CheckCircle2 className="w-5 h-5 text-fresh flex-shrink-0" />
+        <div className="bg-forest-50 border border-forest-200 rounded-2xl p-4 text-xs sm:text-sm text-forest-800 font-semibold flex items-center gap-3 animate-fade-soft">
+          <CheckCircle2 className="w-5 h-5 text-forest-700 shrink-0" />
           <span>{successMessage}</span>
         </div>
       )}
 
       {/* Error Notification */}
       {errorMessage && (
-        <div className="bg-tomato-50 border border-tomato-200 rounded-2xl p-4 text-xs sm:text-sm text-tomato-600 font-medium flex items-center gap-3 animate-in fade-in duration-200">
-          <AlertCircle className="w-5 h-5 text-tomato-500 flex-shrink-0" />
+        <div className="bg-tomato-50 border border-tomato-200 rounded-2xl p-4 text-xs sm:text-sm text-tomato-600 font-medium flex items-center gap-3 animate-fade-soft">
+          <AlertCircle className="w-5 h-5 text-tomato-600 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -225,7 +225,7 @@ export const AdminProductFormPage: React.FC = () => {
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column: Basic Information & Attributes */}
-          <div className="lg:col-span-7 space-y-5 bg-white p-5 sm:p-7 rounded-3xl border border-forest-800/15 shadow-soft-sm">
+          <div className="lg:col-span-7 space-y-5 bg-white p-5 sm:p-7 rounded-2xl border border-line shadow-soft-sm">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-forest-800 border-b border-forest-800/10 pb-2 flex items-center gap-2">
               <Package className="w-4 h-4" />
               <span>Core Details</span>

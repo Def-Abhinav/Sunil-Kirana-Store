@@ -5,19 +5,25 @@ import {
   X,
   Store,
   Clock,
-  ClipboardList,
+  ShoppingCart,
+  Search,
 } from "lucide-react";
 import { STORE_CONFIG, getWhatsAppUrl } from "../../config/storeConfig";
 
 interface NavbarProps {
-  enquiryCount: number;
-  onOpenEnquiryList: () => void;
-  activeSection?: string;
+  cartCount: number;
+  onOpenCart: () => void;
+  searchQuery: string;
+  onSearchChange: (value: string) => void;
+  onSearchSubmit?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
-  enquiryCount,
-  onOpenEnquiryList,
+  cartCount,
+  onOpenCart,
+  searchQuery,
+  onSearchChange,
+  onSearchSubmit,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentHash, setCurrentHash] = useState("#home");
@@ -50,8 +56,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = [
     { label: "Home", href: "#home" },
-    { label: "Products", href: "#products" },
     { label: "Categories", href: "#categories" },
+    { label: "Products", href: "#products" },
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
   ];
@@ -61,36 +67,44 @@ export const Navbar: React.FC<NavbarProps> = ({
     setMobileMenuOpen(false);
   };
 
+  const handleSearchFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    if (onSearchSubmit) {
+      onSearchSubmit();
+    } else {
+      const el = document.getElementById("products");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <header className="sticky top-0 z-40 w-full">
-      {/* Slim Top Store Info Bar */}
+      {/* Minimal Announcement Bar */}
       <div className="bg-forest-800 text-cream-100 text-[11px] sm:text-xs py-1.5 px-4 text-center font-medium flex items-center justify-center gap-3">
         <span className="truncate">{STORE_CONFIG.announcementText}</span>
-        <span className="hidden md:inline text-forest-300" aria-hidden="true">•</span>
+        <span className="hidden md:inline text-forest-300/60" aria-hidden="true">•</span>
         <span className="hidden md:inline-flex items-center gap-1.5 text-cream-100/90 whitespace-nowrap shrink-0">
           <Clock className="w-3.5 h-3.5 text-mango-400" />
           <span>{STORE_CONFIG.businessHours.timing}</span>
         </span>
       </div>
 
-      {/* Main Navigation Bar */}
-      <nav
-        aria-label="Primary navigation"
-        className="glass-nav border-b border-forest-800/10"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4 h-16 sm:h-[72px]">
-            {/* Store Logo & Brand Name */}
+      {/* Main Navigation Header */}
+      <nav aria-label="Primary navigation" className="glass-nav border-b border-line">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 h-16 sm:h-[72px]">
+            {/* Store Logo & Brand */}
             <a
               href="#home"
               onClick={() => handleLinkClick("#home")}
-              className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0 rounded-lg py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
+              className="flex items-center gap-2 sm:gap-2.5 min-w-0 rounded-lg py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
             >
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-forest-800 flex items-center justify-center text-white shrink-0">
-                <Store className="w-5 h-5 text-mango-400" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-forest-800 flex items-center justify-center text-white shrink-0 shadow-nav-btn">
+                <Store className="w-4 h-4 sm:w-5 sm:h-5 text-mango-400" />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-base sm:text-lg font-bold tracking-tight text-forest-950 leading-tight whitespace-nowrap">
+                <span className="font-display text-sm sm:text-lg font-bold tracking-tight text-charcoal-900 leading-tight truncate">
                   {STORE_CONFIG.name}
                 </span>
                 <span className="hidden sm:block text-[11px] text-charcoal-700 font-medium leading-tight whitespace-nowrap">
@@ -99,8 +113,36 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
             </a>
 
+            {/* Prominent Search Field (Desktop / Tablet) */}
+            <form
+              onSubmit={handleSearchFormSubmit}
+              role="search"
+              className="hidden md:flex flex-1 max-w-xs lg:max-w-sm xl:max-w-md relative"
+            >
+              <Search className="w-4 h-4 text-charcoal-700 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                id="header-product-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Search atta, dal, oil, spices..."
+                aria-label="Search grocery products"
+                className="w-full h-10 pl-9 pr-8 rounded-xl bg-white border border-line text-xs sm:text-sm text-charcoal-900 placeholder:text-charcoal-700/70 focus:outline-none focus:border-forest-700 focus:ring-2 focus:ring-forest-700/15 transition-colors"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-charcoal-700 hover:text-charcoal-900 rounded"
+                  aria-label="Clear search"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </form>
+
             {/* Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+            <div className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
               {navLinks.map((link) => {
                 const isActive = currentHash === link.href;
                 return (
@@ -117,45 +159,45 @@ export const Navbar: React.FC<NavbarProps> = ({
               })}
             </div>
 
-            {/* Right Actions */}
-            <div className="flex items-center gap-2 shrink-0">
-              {/* Enquiry List Button */}
+            {/* Right Action Buttons */}
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {/* My Cart Button */}
               <button
                 type="button"
-                onClick={onOpenEnquiryList}
-                className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-xl border border-forest-800/15 hover:border-forest-800/35 bg-white hover:bg-cream-50 text-charcoal-900 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
-                title="View your grocery enquiry list"
-                aria-label={`View your grocery enquiry list (${enquiryCount} items)`}
+                onClick={onOpenCart}
+                className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-xl border border-line hover:border-forest-700/40 bg-white hover:bg-cream-50 text-charcoal-900 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors shadow-nav-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
+                title="View Cart"
+                aria-label={`View Cart (${cartCount} items)`}
               >
-                <ClipboardList className="w-4 h-4 text-forest-800 shrink-0" />
-                <span className="hidden sm:inline">Enquiry List</span>
-                {enquiryCount > 0 && (
-                  <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[11px] font-bold leading-none text-forest-950 bg-mango-400 rounded-full">
-                    {enquiryCount}
+                <ShoppingCart className="w-4 h-4 text-forest-800 shrink-0" />
+                <span className="hidden sm:inline">My Cart</span>
+                {cartCount > 0 && (
+                  <span className="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 text-[11px] font-bold leading-none text-charcoal-900 bg-mango-400 rounded-full">
+                    {cartCount}
                   </span>
                 )}
               </button>
 
-              {/* Prominent WhatsApp CTA */}
+              {/* WhatsApp Enquiry CTA */}
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 h-9 sm:h-10 px-3 sm:px-4 rounded-xl bg-forest-800 hover:bg-forest-700 active:bg-forest-900 text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600 focus-visible:ring-offset-1"
-                aria-label="Order or enquire on WhatsApp"
+                className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-xl bg-forest-800 hover:bg-forest-700 active:bg-forest-900 text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors shadow-nav-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 focus-visible:ring-offset-1"
+                aria-label="Enquire on WhatsApp"
               >
                 <span className="w-4 h-4 rounded-full bg-wa flex items-center justify-center shrink-0">
                   <MessageCircle className="w-2.5 h-2.5 fill-white text-white" />
                 </span>
-                <span className="hidden sm:inline">WhatsApp Enquiry</span>
-                <span className="sm:hidden">WhatsApp</span>
+                <span className="hidden xl:inline">WhatsApp Enquiry</span>
+                <span className="hidden min-[400px]:inline xl:hidden">WhatsApp</span>
               </a>
 
               {/* Mobile Hamburger */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-charcoal-900 hover:bg-forest-800/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
+                className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-charcoal-900 hover:bg-forest-800/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}
               >
@@ -163,12 +205,37 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             </div>
           </div>
+
+          {/* Mobile Compact Search Bar (< md) */}
+          <div className="md:hidden pb-3">
+            <form onSubmit={handleSearchFormSubmit} role="search" className="relative">
+              <Search className="w-4 h-4 text-charcoal-700 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Search groceries, brands, packs..."
+                aria-label="Search grocery products"
+                className="w-full h-10 pl-9 pr-9 rounded-xl bg-white border border-line text-sm text-charcoal-900 placeholder:text-charcoal-700/70 focus:outline-none focus:border-forest-700 focus:ring-2 focus:ring-forest-700/15"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-charcoal-700 hover:text-charcoal-900"
+                  aria-label="Clear search"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </form>
+          </div>
         </div>
 
-        {/* Mobile Menu Drawer */}
+        {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-cream-50 border-t border-forest-800/10 px-4 pt-3 pb-5 space-y-3 shadow-soft">
-            <div className="divide-y divide-forest-800/10 bg-white rounded-xl border border-forest-800/10 overflow-hidden">
+          <div className="lg:hidden bg-cream-100 border-t border-line px-4 pt-3 pb-5 space-y-3 shadow-soft animate-fade-soft">
+            <div className="divide-y divide-line bg-white rounded-xl border border-line overflow-hidden">
               {navLinks.map((link) => {
                 const isActive = currentHash === link.href;
                 return (
@@ -184,9 +251,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <span>{link.label}</span>
-                    {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-forest-800" />
-                    )}
+                    {isActive && <span className="w-1.5 h-1.5 rounded-full bg-forest-800" />}
                   </a>
                 );
               })}
@@ -197,12 +262,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenEnquiryList();
+                  onOpenCart();
                 }}
-                className="w-full h-10 flex items-center justify-center gap-2 rounded-xl border border-forest-800/15 bg-white text-charcoal-900 font-semibold text-sm"
+                className="w-full h-11 flex items-center justify-center gap-2 rounded-xl border border-line bg-white text-charcoal-900 font-semibold text-sm"
               >
-                <ClipboardList className="w-4 h-4 text-forest-800" />
-                <span>Grocery Enquiry List ({enquiryCount})</span>
+                <ShoppingCart className="w-4 h-4 text-forest-800" />
+                <span>View Cart ({cartCount})</span>
               </button>
 
               <a
@@ -210,12 +275,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full h-10 flex items-center justify-center gap-2 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-semibold text-sm transition-colors"
+                className="w-full h-11 flex items-center justify-center gap-2 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-semibold text-sm transition-colors"
               >
                 <span className="w-4 h-4 rounded-full bg-wa flex items-center justify-center">
                   <MessageCircle className="w-2.5 h-2.5 fill-white text-white" />
                 </span>
-                <span>Start WhatsApp Enquiry</span>
+                <span>Order on WhatsApp</span>
               </a>
 
               <p className="text-center text-xs text-charcoal-700 pt-1">

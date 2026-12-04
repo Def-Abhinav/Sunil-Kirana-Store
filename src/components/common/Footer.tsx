@@ -1,7 +1,6 @@
 import React from "react";
 import { Store, MessageCircle, MapPin, Clock, ExternalLink } from "lucide-react";
 import { STORE_CONFIG, getWhatsAppUrl } from "../../config/storeConfig";
-import { CATEGORIES_DATA } from "../../data/categoriesData";
 import { Category } from "../../types";
 
 interface FooterProps {
@@ -9,9 +8,7 @@ interface FooterProps {
   categories?: Category[];
 }
 
-export const Footer: React.FC<FooterProps> = ({ onSelectCategory, categories }) => {
-  const displayCategories = categories && categories.length > 0 ? categories : CATEGORIES_DATA;
-
+export const Footer: React.FC<FooterProps> = ({ onSelectCategory, categories = [] }) => {
   const handleCategoryClick = (slug: string) => {
     onSelectCategory(slug);
     const el = document.getElementById("products");
@@ -19,7 +16,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory, categories }) 
   };
 
   return (
-    <footer className="bg-forest-950 text-cream-200/90 pt-12 pb-20 sm:pb-10 border-t border-forest-900">
+    <footer className="bg-forest-950 text-cream-100/90 pt-12 pb-24 md:pb-10 border-t border-forest-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-forest-900">
           {/* Store Overview */}
@@ -28,12 +25,12 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory, categories }) 
               <div className="w-10 h-10 rounded-xl bg-forest-800 flex items-center justify-center text-white border border-forest-700">
                 <Store className="w-5 h-5 text-mango-400" />
               </div>
-              <span className="text-lg font-bold tracking-tight text-cream-100">
+              <span className="font-display text-lg font-bold tracking-tight text-white">
                 {STORE_CONFIG.name}
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-cream-200/80 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-cream-100/75 leading-relaxed">
               Your neighbourhood store for fresh atta, rice, unpolished dals, cooking oils, spices, snacks, and daily household essentials in {STORE_CONFIG.address.city}.
             </p>
 
@@ -47,38 +44,24 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory, categories }) 
                 <span className="w-4 h-4 rounded-full bg-wa flex items-center justify-center">
                   <MessageCircle className="w-2.5 h-2.5 fill-white text-white" />
                 </span>
-                <span>Chat on WhatsApp</span>
+                <span>Order on WhatsApp</span>
               </a>
             </div>
           </div>
 
-          {/* Quick Navigation Links */}
+          {/* Navigation Links */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-mango-300">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-mango-400">
               Navigation
             </h4>
-            <ul className="space-y-2 text-xs font-medium">
-              <li>
-                <a href="#home" className="hover:text-cream-100 transition-colors">Home</a>
-              </li>
-              <li>
-                <a href="#products" className="hover:text-cream-100 transition-colors">Products</a>
-              </li>
-              <li>
-                <a href="#categories" className="hover:text-cream-100 transition-colors">Categories</a>
-              </li>
-              <li>
-                <a href="#how-to-order" className="hover:text-cream-100 transition-colors">How to Order</a>
-              </li>
-              <li>
-                <a href="#why-us" className="hover:text-cream-100 transition-colors">Why Choose Us</a>
-              </li>
-              <li>
-                <a href="#about" className="hover:text-cream-100 transition-colors">About</a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-cream-100 transition-colors">Contact</a>
-              </li>
+            <ul className="space-y-2 text-xs font-medium text-cream-100/80">
+              <li><a href="#home" className="hover:text-white transition-colors">Home</a></li>
+              <li><a href="#categories" className="hover:text-white transition-colors">Categories</a></li>
+              <li><a href="#products" className="hover:text-white transition-colors">Products</a></li>
+              <li><a href="#how-to-order" className="hover:text-white transition-colors">How to Order</a></li>
+              <li><a href="#why-us" className="hover:text-white transition-colors">Why Choose Us</a></li>
+              <li><a href="#about" className="hover:text-white transition-colors">About</a></li>
+              <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
               <li className="pt-1">
                 <a href="/admin/login" className="text-mango-400 hover:text-mango-300 font-semibold transition-colors">
                   Store Admin Portal &rarr;
@@ -87,32 +70,38 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory, categories }) 
             </ul>
           </div>
 
-          {/* Featured Categories */}
+          {/* Popular Aisles (from live database categories) */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-mango-300">
-              Popular Aisles
+            <h4 className="text-xs font-bold uppercase tracking-wider text-mango-400">
+              Store Departments
             </h4>
-            <div className="grid grid-cols-1 gap-2 text-xs font-medium">
-              {displayCategories.slice(0, 7).map((cat) => (
-                <button
-                  type="button"
-                  key={cat.id}
-                  onClick={() => handleCategoryClick(cat.slug)}
-                  className="text-left hover:text-cream-100 transition-colors truncate"
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
+            {categories.length > 0 ? (
+              <div className="grid grid-cols-1 gap-2 text-xs font-medium text-cream-100/80">
+                {categories.slice(0, 7).map((cat) => (
+                  <button
+                    type="button"
+                    key={cat.id}
+                    onClick={() => handleCategoryClick(cat.slug)}
+                    className="text-left hover:text-white transition-colors truncate"
+                  >
+                    {cat.name}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-cream-100/60">
+                Explore groceries in the product catalogue above.
+              </p>
+            )}
           </div>
 
           {/* Store Details */}
           <div className="lg:col-span-3 space-y-3 text-xs">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-mango-300">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-mango-400">
               Store Details
             </h4>
 
-            <div className="space-y-2.5 text-cream-200/80 font-normal">
+            <div className="space-y-2.5 text-cream-100/80">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-mango-400 mt-0.5 shrink-0" />
                 <span>
@@ -125,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory, categories }) 
                 <span>
                   {STORE_CONFIG.businessHours.days}
                   <br />
-                  <strong className="text-cream-100 font-semibold">
+                  <strong className="text-white font-semibold">
                     {STORE_CONFIG.businessHours.timing}
                   </strong>
                 </span>
@@ -141,8 +130,8 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory, categories }) 
           </div>
         </div>
 
-        {/* Bottom Credits & Copyright */}
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-300/70 font-normal">
+        {/* Bottom Copyright */}
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-100/65">
           <div>
             &copy; {new Date().getFullYear()} {STORE_CONFIG.name}. All rights reserved.
           </div>

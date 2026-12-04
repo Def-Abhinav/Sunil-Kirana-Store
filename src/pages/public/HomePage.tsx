@@ -1,7 +1,11 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { Navbar } from "../../components/common/Navbar";
+import { MobileBottomNav } from "../../components/common/MobileBottomNav";
 import { HeroSection } from "../../components/home/HeroSection";
+import { TrustStrip } from "../../components/home/TrustStrip";
 import { CategorySection } from "../../components/home/CategorySection";
+import { EverydayFavouritesSection } from "../../components/home/EverydayFavouritesSection";
+import { CuratedCollectionsSection } from "../../components/home/CuratedCollectionsSection";
 import { ProductCatalogue } from "../../components/products/ProductCatalogue";
 import { HowToOrder } from "../../components/home/HowToOrder";
 import { WhyChooseUs } from "../../components/home/WhyChooseUs";
@@ -9,14 +13,17 @@ import { AboutSection } from "../../components/home/AboutSection";
 import { ContactSection } from "../../components/home/ContactSection";
 import { Footer } from "../../components/common/Footer";
 import { ProductQuickViewModal } from "../../components/products/ProductQuickViewModal";
-import { EnquiryListDrawer } from "../../components/products/EnquiryListDrawer";
+import { CartDrawer } from "../../components/products/CartDrawer";
 import { FloatingWhatsApp } from "../../components/common/FloatingWhatsApp";
 
 import { getPublicProducts } from "../../services/productService";
 import { getPublicCategories } from "../../services/categoryService";
 import { isSupabaseConfigured } from "../../lib/supabase";
-import { Product, Category, EnquiryListItem } from "../../types";
-import { Check, ClipboardList, Database, X } from "lucide-react";
+import { Product, Category, CartItem } from "../../types";
+import { Check, ShoppingCart, Database, X } from "lucide-react";
+
+const CART_STORAGE_KEY = "sunil_kirana_cart";
+const LEGACY_STORAGE_KEY = "sunil_kirana_enquiry_list";
 
 export const HomePage: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -25,21 +32,35 @@ export const HomePage: React.FC = () => {
   const [dbError, setDbError] = useState<string | null>(null);
 
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quickViewVariant, setQuickViewVariant] = useState<string>("");
-  const [isEnquiryDrawerOpen, setIsEnquiryDrawerOpen] = useState<boolean>(false);
+  const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
 
-  // Enquiry list state (persisted in localStorage for convenience)
-  const [enquiryList, setEnquiryList] = useState<EnquiryListItem[]>(() => {
+  const catalogueSearchRef = useRef<HTMLInputElement | null>(null);
+
+  // Load persisted cart; seamlessly migrate legacy saved list if present
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
     try {
-      const saved = localStorage.getItem("sunil_kirana_enquiry_list");
-      return saved ? JSON.parse(saved) : [];
+      const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+      if (savedCart) {
+        return JSON.parse(savedCart);
+      }
+      const legacySaved = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacySaved) {
+        const parsed = JSON.parse(legacySaved);
+        if (Array.isArray(parsed)) {
+          localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(parsed));
+          localStorage.removeItem(LEGACY_STORAGE_KEY);
+          return parsed;
+        }
+      }
+      return [];
     } catch {
       return [];
     }
   });
 
-  // Toast feedback state
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -53,80 +74,83 @@ export const HomePage: React.FC = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem("sunil_kirana_enquiry_list", JSON.stringify(enquiryList));
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
     } catch (e) {
-      console.error("Failed to save enquiry list", e);
+      console.error("Failed to save cart items", e);
     }
-  }, [enquiryList]);
+  }, [cartItems]);
 
-  // Load products and categories from Supabase database
-  useEffect(() => {
-    const fetchCatalogData = async () => {
-      setLoading(true);
-      setDbError(null);
+  const fetchCatalogData = useCallback(async () => {
+    setLoading(true);
+    setDbError(null);
 
-      if (!isSupabaseConfigured()) {
-        setDbError(
-          "Supabase database connection is not configured. Please add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env.local file to enable live database browsing."
-        );
-        setLoading(false);
-        return;
-      }
+    if (!isSupabaseConfigured()) {
+      setDbError(
+        "Supabase database connection is not configured. Please add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env.local file."
+      );
+      setLoading(false);
+      return;
+    }
 
-      try {
-        const [prodData, catData] = await Promise.all([
-          getPublicProducts(),
-          getPublicCategories(),
-        ]);
-        setProducts(prodData);
-        setCategories(catData);
-      } catch (err: any) {
-        console.error("Failed to fetch public catalogue:", err);
-        setDbError(err.message || "Failed to load product catalogue from database.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCatalogData();
+    try {
+      const [prodData, catData] = await Promise.all([
+        getPublicProducts(),
+        getPublicCategories(),
+      ]);
+      setProducts(prodData);
+      setCategories(catData);
+    } catch (err: any) {
+      console.error("Failed to fetch public catalogue:", err);
+      setDbError(err.message || "Failed to load product catalogue from database.");
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  // Set of product IDs currently in list for quick checks
-  const enquiryListIds = useMemo(() => {
-    return new Set(enquiryList.map((item) => item.productId));
-  }, [enquiryList]);
+  useEffect(() => {
+    fetchCatalogData();
+  }, [fetchCatalogData]);
 
-  // Add item to grocery list
-  const handleAddToList = (product: Product, variant: string) => {
+  const cartProductIds = useMemo(() => {
+    return new Set(cartItems.map((item) => item.productId));
+  }, [cartItems]);
+
+  const totalCartItems = useMemo(() => {
+    return cartItems.reduce((acc, curr) => acc + curr.quantity, 0);
+  }, [cartItems]);
+
+  const handleAddToCart = (product: Product, variant: string) => {
     const packSize = variant || product.packSize;
 
-    setEnquiryList((prev) => {
+    setCartItems((prev) => {
       const existingIdx = prev.findIndex(
         (item) => item.productId === product.id && item.packSize === packSize
       );
 
       if (existingIdx >= 0) {
         const updated = [...prev];
-        updated[existingIdx].quantity += 1;
+        updated[existingIdx] = {
+          ...updated[existingIdx],
+          quantity: updated[existingIdx].quantity + 1,
+        };
         return updated;
-      } else {
-        return [
-          ...prev,
-          {
-            productId: product.id,
-            productName: product.name,
-            brand: product.brand,
-            packSize: packSize,
-            quantity: 1,
-            image: product.image,
-            category: product.category,
-          },
-        ];
       }
+
+      return [
+        ...prev,
+        {
+          productId: product.id,
+          productName: product.name,
+          brand: product.brand,
+          packSize,
+          quantity: 1,
+          image: product.image,
+          category: product.category,
+        },
+      ];
     });
 
-    // Show compact auto-dismissing toast
-    setToastMessage(`Added "${product.name}" (${packSize}) to your Grocery List`);
+    setToastMessage(`Added "${product.name}" (${packSize}) to your cart`);
     if (toastTimerRef.current) {
       window.clearTimeout(toastTimerRef.current);
     }
@@ -135,10 +159,9 @@ export const HomePage: React.FC = () => {
     }, 3500);
   };
 
-  // Update item quantity in drawer
   const handleUpdateQuantity = (productId: string, packSize: string, delta: number) => {
-    setEnquiryList((prev) => {
-      return prev
+    setCartItems((prev) =>
+      prev
         .map((item) => {
           if (item.productId === productId && item.packSize === packSize) {
             const newQty = item.quantity + delta;
@@ -146,23 +169,20 @@ export const HomePage: React.FC = () => {
           }
           return item;
         })
-        .filter(Boolean) as EnquiryListItem[];
-    });
+        .filter(Boolean) as CartItem[]
+    );
   };
 
-  // Remove item from drawer
   const handleRemoveItem = (productId: string, packSize: string) => {
-    setEnquiryList((prev) =>
+    setCartItems((prev) =>
       prev.filter((item) => !(item.productId === productId && item.packSize === packSize))
     );
   };
 
-  // Clear entire list
-  const handleClearList = () => {
-    setEnquiryList([]);
+  const handleClearCart = () => {
+    setCartItems([]);
   };
 
-  // Quick view handler
   const handleOpenQuickView = (product: Product, selectedVariant: string) => {
     setQuickViewProduct(product);
     setQuickViewVariant(selectedVariant);
@@ -173,20 +193,30 @@ export const HomePage: React.FC = () => {
     setQuickViewVariant("");
   };
 
+  const scrollToCatalogueAndFocusSearch = () => {
+    const el = document.getElementById("products");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      window.setTimeout(() => {
+        catalogueSearchRef.current?.focus({ preventScroll: true });
+      }, 300);
+    }
+  };
+
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip bg-cream-100 text-charcoal-900 selection:bg-forest-800 selection:text-cream-100 font-sans">
-      {/* Compact Dismissible Toast Notification */}
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-cream-100 text-charcoal-900 selection:bg-forest-800 selection:text-white font-sans">
+      {/* Compact Dismissible Cart Notification */}
       {toastMessage && (
         <aside
           role="status"
           aria-live="polite"
           aria-label="Notifications"
-          className="fixed bottom-20 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md z-50 bg-forest-950 text-white px-3.5 py-2.5 rounded-2xl shadow-soft-lg flex items-center justify-between gap-2.5 border border-forest-800 text-xs sm:text-sm"
+          className="fixed bottom-20 left-4 right-4 md:bottom-6 md:left-6 md:right-auto md:max-w-sm z-50 bg-charcoal-900 text-white px-3.5 py-2.5 rounded-xl shadow-soft-lg flex items-center justify-between gap-2.5 border border-forest-800 text-xs sm:text-sm animate-fade-soft"
         >
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-5 h-5 rounded-full bg-fresh/20 text-fresh flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-5 h-5 rounded-full bg-forest-500/20 text-forest-400 flex items-center justify-center shrink-0">
               <Check className="w-3.5 h-3.5" />
-            </div>
+            </span>
             <span className="font-medium text-cream-100 truncate">{toastMessage}</span>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
@@ -194,17 +224,17 @@ export const HomePage: React.FC = () => {
               type="button"
               onClick={() => {
                 setToastMessage(null);
-                setIsEnquiryDrawerOpen(true);
+                setIsCartOpen(true);
               }}
-              className="font-bold text-mango-300 hover:text-mango-200 underline inline-flex items-center gap-1 whitespace-nowrap px-1.5 py-0.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-mango-400"
+              className="font-semibold text-mango-400 hover:underline inline-flex items-center gap-1 whitespace-nowrap px-1.5 py-0.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-mango-400"
             >
-              <ClipboardList className="w-3.5 h-3.5" />
-              <span>View</span>
+              <ShoppingCart className="w-3.5 h-3.5" />
+              <span>View Cart</span>
             </button>
             <button
               type="button"
               onClick={() => setToastMessage(null)}
-              className="p-1 rounded-lg text-cream-200/80 hover:text-white hover:bg-forest-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mango-400"
+              className="p-1 rounded-lg text-cream-200/80 hover:text-white hover:bg-forest-800 transition-colors"
               aria-label="Dismiss notification"
             >
               <X className="w-3.5 h-3.5" />
@@ -217,76 +247,106 @@ export const HomePage: React.FC = () => {
       {dbError && (
         <aside
           aria-label="Database Setup Notice"
-          className="bg-forest-950 text-cream-100 px-4 py-2.5 text-xs border-b border-forest-800 flex items-center justify-between gap-3"
+          className="bg-charcoal-900 text-cream-100 px-4 py-2.5 text-xs border-b border-forest-800"
         >
-          <div className="flex items-center gap-2 max-w-4xl mx-auto w-full justify-between">
-            <div className="flex items-center gap-2">
-              <Database className="w-4 h-4 text-mango-400 flex-shrink-0" />
-              <span>
-                <strong>Database Setup Notice:</strong> Supabase credentials are not configured in <code className="bg-forest-900 px-1 py-0.5 rounded font-mono text-[11px]">.env.local</code>.
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <Database className="w-4 h-4 text-mango-400 shrink-0" />
+              <span className="truncate">
+                <strong>Database Notice:</strong> {dbError}
               </span>
             </div>
             <a
               href="/admin/login"
-              className="text-mango-400 hover:text-mango-300 font-bold underline whitespace-nowrap"
+              className="text-mango-400 hover:text-mango-300 font-semibold underline whitespace-nowrap shrink-0"
             >
-              Configure in Admin &rarr;
+              Admin Portal &rarr;
             </a>
           </div>
         </aside>
       )}
 
-      {/* Navigation Bar with Individual Boxed Buttons */}
+      {/* 1. Announcement Bar & Navigation Header */}
       <Navbar
-        enquiryCount={enquiryList.reduce((acc, curr) => acc + curr.quantity, 0)}
-        onOpenEnquiryList={() => setIsEnquiryDrawerOpen(true)}
+        cartCount={totalCartItems}
+        onOpenCart={() => setIsCartOpen(true)}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        onSearchSubmit={scrollToCatalogueAndFocusSearch}
       />
 
       <main className="flex-1">
-        {/* 1. Harvest Fresh Hero Section */}
+        {/* 2. Premium Hero Section */}
         <HeroSection />
 
-        {/* 2. Shop by Category (Dynamic Aisle Cards) */}
+        {/* 3. Store Trust Indicators */}
+        <TrustStrip />
+
+        {/* 4. Shop by Category */}
         <CategorySection
           selectedCategory={selectedCategory}
-          onSelectCategory={(slug) => setSelectedCategory(slug)}
+          onSelectCategory={setSelectedCategory}
           categories={categories}
           loading={loading}
         />
 
-        {/* 3. Browse All Products (Filtered & Searchable Grid with Zero Prices) */}
+        {/* 5. Everyday Favourites (Real Featured Products) */}
+        <EverydayFavouritesSection
+          products={products}
+          loading={loading}
+          onQuickView={handleOpenQuickView}
+          onAddToCart={handleAddToCart}
+          cartProductIds={cartProductIds}
+        />
+
+        {/* 6. Curated Grocery Collections (Derived from Live Categories) */}
+        <CuratedCollectionsSection
+          categories={categories}
+          products={products}
+          onSelectCategory={setSelectedCategory}
+        />
+
+        {/* 7. Complete Product Catalogue */}
         <ProductCatalogue
           products={products}
           categories={categories}
           loading={loading}
           error={dbError}
+          onRetry={fetchCatalogData}
           selectedCategory={selectedCategory}
-          onSelectCategory={(slug) => setSelectedCategory(slug)}
+          onSelectCategory={setSelectedCategory}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
           onQuickView={handleOpenQuickView}
-          onAddToList={handleAddToList}
-          enquiryListIds={enquiryListIds}
+          onAddToCart={handleAddToCart}
+          cartProductIds={cartProductIds}
+          searchInputRef={catalogueSearchRef}
         />
 
-        {/* 4. How to Order (3-Step WhatsApp Guide) */}
+        {/* 8. How to Order */}
         <HowToOrder />
 
-        {/* 5. Why Choose Us (Harvest Values) */}
+        {/* 9. Why Choose Us */}
         <WhyChooseUs />
 
-        {/* 6. About the Store (Salempur Location Story) */}
+        {/* 10. About the Store */}
         <AboutSection />
 
-        {/* 7. Contact & Store Location (Near Sabji Mandi, Salempur) */}
+        {/* 11. Contact & Store Location */}
         <ContactSection />
       </main>
 
-      {/* Footer with Subtle Credit to Rynostar Technologies */}
-      <Footer
-        onSelectCategory={(slug) => setSelectedCategory(slug)}
-        categories={categories}
+      {/* 12. Professional Footer */}
+      <Footer onSelectCategory={setSelectedCategory} categories={categories} />
+
+      {/* Mobile App-Inspired Bottom Navigation */}
+      <MobileBottomNav
+        cartCount={totalCartItems}
+        onOpenCart={() => setIsCartOpen(true)}
+        onFocusSearch={scrollToCatalogueAndFocusSearch}
       />
 
-      {/* Floating WhatsApp Quick Contact Button */}
+      {/* Floating WhatsApp Widget */}
       <FloatingWhatsApp />
 
       {/* Product Quick View Modal */}
@@ -295,18 +355,18 @@ export const HomePage: React.FC = () => {
         initialVariant={quickViewVariant}
         isOpen={!!quickViewProduct}
         onClose={handleCloseQuickView}
-        onAddToList={handleAddToList}
-        isInList={quickViewProduct ? enquiryListIds.has(quickViewProduct.id) : false}
+        onAddToCart={handleAddToCart}
+        isInCart={quickViewProduct ? cartProductIds.has(quickViewProduct.id) : false}
       />
 
-      {/* Grocery Enquiry List Slide-over Drawer (Parchi Mode) */}
-      <EnquiryListDrawer
-        isOpen={isEnquiryDrawerOpen}
-        onClose={() => setIsEnquiryDrawerOpen(false)}
-        items={enquiryList}
+      {/* Shopping Cart Drawer */}
+      <CartDrawer
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        items={cartItems}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
-        onClearList={handleClearList}
+        onClearCart={handleClearCart}
       />
     </div>
   );

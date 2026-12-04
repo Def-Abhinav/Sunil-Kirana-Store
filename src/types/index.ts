@@ -45,7 +45,7 @@ export interface Category {
   updatedAt?: string;
 }
 
-export interface EnquiryListItem {
+export interface CartItem {
   productId: string;
   productName: string;
   brand?: string;
@@ -54,6 +54,9 @@ export interface EnquiryListItem {
   image: string;
   category: string;
 }
+
+/** @deprecated Use CartItem instead */
+export type EnquiryListItem = CartItem;
 
 // Database Entities as stored in PostgreSQL / Supabase
 export interface DbCategory {

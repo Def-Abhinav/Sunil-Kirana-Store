@@ -1,11 +1,5 @@
 import React, { useState } from "react";
-import {
-  MapPin,
-  Clock,
-  MessageCircle,
-  Send,
-  ExternalLink,
-} from "lucide-react";
+import { MapPin, Clock, MessageCircle, Send, ExternalLink } from "lucide-react";
 import { STORE_CONFIG, getWhatsAppUrl } from "../../config/storeConfig";
 
 export const ContactSection: React.FC = () => {
@@ -25,13 +19,13 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-12 md:py-16 bg-white border-b border-forest-800/10">
+    <section id="contact" className="py-12 md:py-16 bg-cream-100 border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-fresh">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-forest-700">
             Reach Out to Us
           </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-forest-950 mt-1.5 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-bold text-charcoal-900 mt-1.5 tracking-tight">
             Contact &amp; Store Location
           </h2>
           <p className="text-sm text-charcoal-700 mt-1.5 leading-relaxed">
@@ -40,17 +34,17 @@ export const ContactSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left Column: Contact Cards */}
+          {/* Left Column: Store Details */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="p-5 rounded-2xl bg-cream-50/70 border border-forest-800/10 flex items-start gap-4">
+            <div className="p-5 rounded-2xl bg-white border border-line shadow-soft-sm flex items-start gap-4">
               <div className="w-10 h-10 rounded-xl bg-forest-800 text-white flex items-center justify-center shrink-0">
                 <MapPin className="w-4 h-4 text-mango-400" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-xs font-bold text-forest-950 uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-charcoal-900 uppercase tracking-wider">
                   Store Address
                 </h3>
-                <p className="text-sm text-charcoal-800 mt-1 leading-relaxed font-normal">
+                <p className="text-sm text-charcoal-800 mt-1 leading-relaxed">
                   {STORE_CONFIG.address.line1}
                   <br />
                   {STORE_CONFIG.address.landmark}
@@ -61,7 +55,7 @@ export const ContactSection: React.FC = () => {
                   href={STORE_CONFIG.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-800 hover:text-forest-950 mt-2.5 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600 rounded"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-800 hover:underline mt-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 rounded"
                 >
                   <span>Open on Google Maps</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -69,34 +63,34 @@ export const ContactSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-cream-50/70 border border-forest-800/10 flex items-start gap-4">
+            <div className="p-5 rounded-2xl bg-white border border-line shadow-soft-sm flex items-start gap-4">
               <div className="w-10 h-10 rounded-xl bg-forest-800 text-white flex items-center justify-center shrink-0">
                 <Clock className="w-4 h-4 text-mango-400" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-xs font-bold text-forest-950 uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-charcoal-900 uppercase tracking-wider">
                   Store Timings
                 </h3>
-                <p className="text-sm font-semibold text-forest-950 mt-1">
+                <p className="text-sm font-semibold text-charcoal-900 mt-1">
                   {STORE_CONFIG.businessHours.timing}
                 </p>
                 <p className="text-xs text-charcoal-700 mt-0.5">
                   {STORE_CONFIG.businessHours.days}
                 </p>
-                <span className="mt-2 inline-block text-[11px] font-semibold text-fresh">
+                <span className="mt-2 inline-block text-[11px] font-semibold text-forest-700">
                   {STORE_CONFIG.businessHours.statusText}
                 </span>
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-cream-50/70 border border-forest-800/10 flex items-start gap-4">
+            <div className="p-5 rounded-2xl bg-white border border-line shadow-soft-sm flex items-start gap-4">
               <div className="w-10 h-10 rounded-xl bg-forest-800 text-white flex items-center justify-center shrink-0">
                 <span className="w-5 h-5 rounded-full bg-wa flex items-center justify-center">
                   <MessageCircle className="w-3 h-3 fill-white text-white" />
                 </span>
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-xs font-bold text-forest-950 uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-charcoal-900 uppercase tracking-wider">
                   Direct WhatsApp Enquiry
                 </h3>
                 <p className="text-sm text-charcoal-700 mt-1">
@@ -106,7 +100,7 @@ export const ContactSection: React.FC = () => {
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 mt-3 h-10 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
+                  className="inline-flex items-center justify-center gap-2 mt-3 h-10 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
                 >
                   <span className="w-4 h-4 rounded-full bg-wa flex items-center justify-center">
                     <MessageCircle className="w-2.5 h-2.5 fill-white text-white" />
@@ -119,13 +113,13 @@ export const ContactSection: React.FC = () => {
 
           {/* Right Column: Custom WhatsApp Enquiry Box */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-7 rounded-2xl bg-cream-100 border border-forest-800/10">
+            <div className="p-6 sm:p-7 rounded-2xl bg-white border border-line shadow-soft-sm">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-10 h-10 rounded-xl bg-forest-800 flex items-center justify-center text-white shrink-0">
                   <Send className="w-4 h-4 text-mango-400" />
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-forest-950">
+                  <h3 className="text-base sm:text-lg font-bold text-charcoal-900">
                     Send a Quick Grocery Enquiry
                   </h3>
                   <p className="text-xs text-charcoal-700">
@@ -148,7 +142,7 @@ export const ContactSection: React.FC = () => {
                     placeholder="e.g. Ramesh Kumar"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-forest-800/15 focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 text-sm text-charcoal-900 bg-white font-normal"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-line focus:border-forest-700 focus:ring-2 focus:ring-forest-700/15 text-sm text-charcoal-900 bg-cream-50"
                   />
                 </div>
 
@@ -166,14 +160,14 @@ export const ContactSection: React.FC = () => {
                     placeholder="Example: 5kg Aashirvaad Atta, 1kg Tata Sampann Toor Dal, 1L Amul Ghee, 1 packet Maggi..."
                     value={customEnquiry}
                     onChange={(e) => setCustomEnquiry(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-forest-800/15 focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 text-sm text-charcoal-900 bg-white font-normal"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-line focus:border-forest-700 focus:ring-2 focus:ring-forest-700/15 text-sm text-charcoal-900 bg-cream-50"
                   />
                 </div>
 
                 <div className="pt-1">
                   <button
                     type="submit"
-                    className="w-full h-11 inline-flex items-center justify-center gap-2 px-6 rounded-xl bg-forest-800 hover:bg-forest-700 active:bg-forest-900 text-white font-semibold text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600 focus-visible:ring-offset-1"
+                    className="w-full h-11 inline-flex items-center justify-center gap-2 px-6 rounded-xl bg-forest-800 hover:bg-forest-700 active:bg-forest-900 text-white font-semibold text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 focus-visible:ring-offset-1"
                   >
                     <span className="w-4 h-4 rounded-full bg-wa flex items-center justify-center">
                       <MessageCircle className="w-2.5 h-2.5 fill-white text-white" />

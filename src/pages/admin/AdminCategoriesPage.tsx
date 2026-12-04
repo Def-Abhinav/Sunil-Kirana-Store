@@ -194,13 +194,12 @@ export const AdminCategoriesPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-forest-800/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-line">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-forest-700 bg-white px-3 py-1 rounded-full border border-forest-800/15 inline-flex items-center gap-1.5 shadow-2xs">
-            <FolderTree className="w-3.5 h-3.5 text-fresh" />
-            <span>Store Departments ({categories.length})</span>
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-black text-forest-950 mt-2 tracking-tight">
+          <p className="text-xs font-semibold uppercase tracking-wider text-forest-700">
+            Store Departments ({categories.length})
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-charcoal-900 mt-1 tracking-tight">
             Manage Categories
           </h1>
           <p className="text-xs sm:text-sm text-charcoal-700 mt-1">
@@ -210,21 +209,23 @@ export const AdminCategoriesPage: React.FC = () => {
 
         <div className="flex items-center gap-2.5">
           <button
+            type="button"
             onClick={fetchCategories}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-forest-50 text-forest-900 border border-forest-800/20 text-xs font-bold transition-all shadow-nav-btn disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl bg-white hover:bg-cream-50 text-charcoal-900 border border-line text-xs font-semibold transition-colors shadow-nav-btn disabled:opacity-50"
             title="Refresh categories"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-fresh" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-forest-700" : ""}`} />
             <span>Refresh</span>
           </button>
 
           <button
+            type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs sm:text-sm font-bold shadow-soft transition-all border border-forest-700"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs sm:text-sm font-semibold shadow-soft-sm transition-colors"
           >
-            <PlusCircle className="w-4 h-4 text-mango-300" />
-            <span>Add New Category</span>
+            <PlusCircle className="w-4 h-4 text-mango-400" />
+            <span>Add Category</span>
           </button>
         </div>
       </div>
@@ -281,7 +282,7 @@ export const AdminCategoriesPage: React.FC = () => {
                       e.currentTarget.src = FALLBACK_PRODUCT_IMAGE;
                     }}
                   />
-                  <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-xl bg-white/95 text-forest-900 border border-forest-800/10 backdrop-blur-xs text-[11px] font-bold shadow-2xs">
+                  <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-xl bg-white/95 text-charcoal-900 border border-line backdrop-blur-sm text-[11px] font-bold shadow-soft-sm">
                     Sort: #{cat.sortOrder}
                   </div>
                 </div>
@@ -326,7 +327,7 @@ export const AdminCategoriesPage: React.FC = () => {
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => openEditModal(cat)}
-                    className="p-2 rounded-xl bg-white hover:bg-forest-50 text-forest-900 border border-forest-800/15 shadow-2xs transition-colors"
+                    className="p-2 rounded-xl bg-white hover:bg-forest-50 text-forest-900 border border-line shadow-soft-sm transition-colors"
                     title={`Edit ${cat.name}`}
                   >
                     <Edit className="w-3.5 h-3.5" />
@@ -337,7 +338,7 @@ export const AdminCategoriesPage: React.FC = () => {
                       setDeleteError(null);
                       setCategoryToDelete(cat);
                     }}
-                    className="p-2 rounded-xl bg-white hover:bg-tomato-50 text-tomato-500 border border-tomato-200 shadow-2xs transition-colors"
+                    className="p-2 rounded-xl bg-white hover:bg-tomato-50 text-tomato-500 border border-tomato-200 shadow-soft-sm transition-colors"
                     title={`Delete ${cat.name}`}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -351,8 +352,16 @@ export const AdminCategoriesPage: React.FC = () => {
 
       {/* Add / Edit Category Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-soft-lg border border-forest-800/15 max-h-[90vh] overflow-y-auto space-y-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-soft"
+          onClick={() => !isSaving && setIsModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-soft-lg border border-line max-h-[90vh] overflow-y-auto space-y-4 animate-scale-soft"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between pb-3 border-b border-forest-800/10">
               <h2 className="text-lg font-black text-forest-950">
                 {editingCategory ? `Edit Category: ${editingCategory.name}` : "Create Department Category"}
@@ -493,8 +502,16 @@ export const AdminCategoriesPage: React.FC = () => {
 
       {/* Delete Confirmation Modal with Reference Safety Check */}
       {categoryToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-soft-lg border border-forest-800/15 space-y-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-soft"
+          onClick={() => !isDeleting && setCategoryToDelete(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="bg-white rounded-2xl max-w-md w-full p-6 shadow-soft-lg border border-line space-y-4 animate-scale-soft"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-tomato-50 text-tomato-500 flex items-center justify-center border border-tomato-200">
                 <Trash2 className="w-5 h-5" />
@@ -548,7 +565,7 @@ export const AdminCategoriesPage: React.FC = () => {
                   type="button"
                   onClick={handleDeleteConfirm}
                   disabled={isDeleting}
-                  className="px-4 py-2 rounded-xl bg-tomato-500 hover:bg-tomato-600 text-white font-bold text-xs shadow-xs disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl bg-tomato-500 hover:bg-tomato-600 text-white font-bold text-xs shadow-soft-sm disabled:opacity-50"
                 >
                   {isDeleting ? "Deleting..." : "Confirm Delete"}
                 </button>

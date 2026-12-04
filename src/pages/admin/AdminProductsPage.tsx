@@ -44,6 +44,7 @@ export const AdminProductsPage: React.FC = () => {
 
   // Status toggle in-flight tracker
   const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const fetchData = async () => {
     setLoading(true);
@@ -105,13 +106,14 @@ export const AdminProductsPage: React.FC = () => {
   const handleToggleStatus = async (product: Product) => {
     const newStatus = !product.available;
     setTogglingId(product.id);
+    setActionError(null);
     try {
       await toggleProductStatus(product.id, newStatus);
       setProducts((prev) =>
         prev.map((p) => (p.id === product.id ? { ...p, available: newStatus } : p))
       );
     } catch (err: any) {
-      alert(`Could not update status: ${err.message}`);
+      setActionError(`Could not update status: ${err.message}`);
     } finally {
       setTogglingId(null);
     }
@@ -121,13 +123,14 @@ export const AdminProductsPage: React.FC = () => {
   const handleToggleFeatured = async (product: Product) => {
     const newFeatured = !product.featured;
     setTogglingId(product.id);
+    setActionError(null);
     try {
       await toggleProductFeatured(product.id, newFeatured);
       setProducts((prev) =>
         prev.map((p) => (p.id === product.id ? { ...p, featured: newFeatured } : p))
       );
     } catch (err: any) {
-      alert(`Could not update featured flag: ${err.message}`);
+      setActionError(`Could not update featured flag: ${err.message}`);
     } finally {
       setTogglingId(null);
     }
@@ -137,12 +140,13 @@ export const AdminProductsPage: React.FC = () => {
   const handleDeleteConfirm = async () => {
     if (!productToDelete) return;
     setIsDeleting(true);
+    setActionError(null);
     try {
       await deleteProduct(productToDelete.id, productToDelete.imagePath);
       setProducts((prev) => prev.filter((p) => p.id !== productToDelete.id));
       setProductToDelete(null);
     } catch (err: any) {
-      alert(`Failed to delete product: ${err.message}`);
+      setActionError(`Failed to delete product: ${err.message}`);
     } finally {
       setIsDeleting(false);
     }
@@ -151,13 +155,12 @@ export const AdminProductsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-forest-800/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-line">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-forest-700 bg-white px-3 py-1 rounded-full border border-forest-800/15 inline-flex items-center gap-1.5 shadow-2xs">
-            <Package className="w-3.5 h-3.5 text-fresh" />
-            <span>Product Inventory ({products.length})</span>
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-black text-forest-950 mt-2 tracking-tight">
+          <p className="text-xs font-semibold uppercase tracking-wider text-forest-700">
+            Inventory ({products.length})
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-charcoal-900 mt-1 tracking-tight">
             Manage Products
           </h1>
           <p className="text-xs sm:text-sm text-charcoal-700 mt-1">
@@ -167,41 +170,48 @@ export const AdminProductsPage: React.FC = () => {
 
         <div className="flex items-center gap-2.5">
           <button
+            type="button"
             onClick={fetchData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-forest-50 text-forest-900 border border-forest-800/20 text-xs font-bold transition-all shadow-nav-btn disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl bg-white hover:bg-cream-50 text-charcoal-900 border border-line text-xs font-semibold transition-colors shadow-nav-btn disabled:opacity-50"
             title="Refresh database records"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-fresh" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-forest-700" : ""}`} />
             <span>Refresh</span>
           </button>
 
           <Link
             to="/admin/products/new"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs sm:text-sm font-bold shadow-soft transition-all border border-forest-700"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs sm:text-sm font-semibold shadow-soft-sm transition-colors"
           >
-            <PlusCircle className="w-4 h-4 text-mango-300" />
-            <span>Add New Product</span>
+            <PlusCircle className="w-4 h-4 text-mango-400" />
+            <span>Add Product</span>
           </Link>
         </div>
       </div>
 
       {/* Error Notice */}
-      {error && (
+      {(error || actionError) && (
         <div className="bg-tomato-50 border border-tomato-200 rounded-2xl p-4 text-xs sm:text-sm text-tomato-600 flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-tomato-500 flex-shrink-0 mt-0.5" />
+          <AlertCircle className="w-5 h-5 text-tomato-600 shrink-0 mt-0.5" />
           <div className="flex-1">
-            <strong className="block font-bold">Database Error</strong>
-            <span>{error}</span>
+            <strong className="block font-semibold">Action Error</strong>
+            <span>{actionError || error}</span>
           </div>
-          <button onClick={fetchData} className="text-xs font-bold underline text-tomato-700">
-            Retry
-          </button>
+          {error ? (
+            <button type="button" onClick={fetchData} className="text-xs font-semibold underline">
+              Retry
+            </button>
+          ) : (
+            <button type="button" onClick={() => setActionError(null)} className="text-xs font-semibold underline">
+              Dismiss
+            </button>
+          )}
         </div>
       )}
 
       {/* Filter and Search Controls */}
-      <div className="bg-white rounded-3xl p-4 sm:p-6 border border-forest-800/15 shadow-soft-sm space-y-4">
+      <div className="bg-white rounded-2xl p-4 sm:p-5 border border-line shadow-soft-sm space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
           {/* Search Box */}
           <div className="md:col-span-6 relative">
@@ -251,7 +261,7 @@ export const AdminProductsPage: React.FC = () => {
             onClick={() => setStatusFilter("all")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap ${
               statusFilter === "all"
-                ? "bg-forest-800 text-white shadow-xs"
+                ? "bg-forest-800 text-white shadow-soft-sm"
                 : "bg-cream-50 hover:bg-cream-100 text-charcoal-900 border border-forest-800/15"
             }`}
           >
@@ -261,7 +271,7 @@ export const AdminProductsPage: React.FC = () => {
             onClick={() => setStatusFilter("published")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap flex items-center gap-1.5 ${
               statusFilter === "published"
-                ? "bg-fresh text-white shadow-xs"
+                ? "bg-forest-700 text-white shadow-soft-sm"
                 : "bg-cream-50 hover:bg-cream-100 text-charcoal-900 border border-forest-800/15"
             }`}
           >
@@ -272,7 +282,7 @@ export const AdminProductsPage: React.FC = () => {
             onClick={() => setStatusFilter("draft")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap flex items-center gap-1.5 ${
               statusFilter === "draft"
-                ? "bg-mango-500 text-forest-950 shadow-xs"
+                ? "bg-mango-500 text-charcoal-900 shadow-soft-sm"
                 : "bg-cream-50 hover:bg-cream-100 text-charcoal-900 border border-forest-800/15"
             }`}
           >
@@ -283,7 +293,7 @@ export const AdminProductsPage: React.FC = () => {
             onClick={() => setStatusFilter("featured")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap flex items-center gap-1.5 ${
               statusFilter === "featured"
-                ? "bg-forest-950 text-mango-300 shadow-xs"
+                ? "bg-forest-950 text-mango-300 shadow-soft-sm"
                 : "bg-cream-50 hover:bg-cream-100 text-charcoal-900 border border-forest-800/15"
             }`}
           >
@@ -294,7 +304,7 @@ export const AdminProductsPage: React.FC = () => {
       </div>
 
       {/* Products Table (Desktop) & Cards (Mobile) */}
-      <div className="bg-white rounded-3xl border border-forest-800/15 shadow-soft-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-line shadow-soft-sm overflow-hidden">
         {loading ? (
           <div className="p-16 text-center text-charcoal-700 flex flex-col items-center justify-center gap-2">
             <Loader2 className="w-8 h-8 animate-spin text-forest-700" />
@@ -394,7 +404,7 @@ export const AdminProductsPage: React.FC = () => {
                             disabled={isToggling}
                             className={`p-1.5 rounded-xl border transition-all ${
                               p.featured
-                                ? "bg-mango-100 text-forest-950 border-mango-400 shadow-2xs"
+                                ? "bg-mango-100 text-forest-950 border-mango-400 shadow-soft-sm"
                                 : "bg-white text-charcoal-700/40 border-forest-800/10 hover:text-charcoal-800"
                             }`}
                             title={p.featured ? "Featured on homepage" : "Set as featured"}
@@ -428,7 +438,7 @@ export const AdminProductsPage: React.FC = () => {
                           <div className="flex items-center justify-end gap-1.5">
                             <Link
                               to={`/admin/products/${p.id}/edit`}
-                              className="p-2 rounded-xl bg-white hover:bg-forest-50 text-forest-900 border border-forest-800/15 shadow-2xs transition-colors"
+                              className="p-2 rounded-xl bg-white hover:bg-forest-50 text-forest-900 border border-forest-800/15 shadow-soft-sm transition-colors"
                               title="Edit product"
                             >
                               <Edit className="w-4 h-4" />
@@ -436,7 +446,7 @@ export const AdminProductsPage: React.FC = () => {
 
                             <button
                               onClick={() => setProductToDelete(p)}
-                              className="p-2 rounded-xl bg-white hover:bg-tomato-50 text-tomato-500 border border-tomato-200 shadow-2xs transition-colors"
+                              className="p-2 rounded-xl bg-white hover:bg-tomato-50 text-tomato-500 border border-tomato-200 shadow-soft-sm transition-colors"
                               title="Delete product"
                             >
                               <Trash2 className="w-4 h-4" />

@@ -43,8 +43,8 @@ export const STORE_CONFIG: StoreConfig = {
 
   // WhatsApp number in international format without '+' or spaces
   // Default is configured for easy demonstration. Replace with actual store WhatsApp number before production launch.
-  whatsappNumber: "9196215 01771",
-  displayPhone: "+91 96215 01771",
+  whatsappNumber: "9180814-55128",
+  displayPhone: "+91 8081455128",
   email: "[EMAIL_ADDRESS]",
 
   address: {
@@ -57,7 +57,7 @@ export const STORE_CONFIG: StoreConfig = {
 
   businessHours: {
     days: "Monday – Sunday (All 7 Days)",
-    timing: "7:30 AM – 10:00 PM",
+    timing: "9:00 AM – 7:00 PM",
     statusText: "Open Today",
   },
 
@@ -96,7 +96,7 @@ export function getProductEnquiryUrl(productName: string, packSize?: string): st
 }
 
 /**
- * Builds a multi-item enquiry URL for the "Grocery Enquiry List" (Parchi) feature.
+ * Builds a multi-item WhatsApp order URL for the Shopping Cart feature.
  */
 export function getMultiItemEnquiryUrl(items: Array<{ name: string; packSize?: string; quantity: number }>): string {
   if (!items || items.length === 0) {
@@ -107,6 +107,6 @@ export function getMultiItemEnquiryUrl(items: Array<{ name: string; packSize?: s
     .map((item, index) => `${index + 1}. ${item.name} ${item.packSize ? `[${item.packSize}]` : ""} - Qty: ${item.quantity}`)
     .join("\n");
 
-  const message = `Hello ${STORE_CONFIG.name}, I would like to enquire about the availability of the following grocery items:\n\n${itemListFormatted}\n\nPlease confirm availability and details. Thank you!`;
+  const message = `Hello ${STORE_CONFIG.name}, I would like to place an order / enquire about the availability of the following items:\n\n${itemListFormatted}\n\nPlease confirm availability and details. Thank you!`;
   return getWhatsAppUrl(message);
 }

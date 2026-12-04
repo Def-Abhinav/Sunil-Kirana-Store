@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { X, MessageCircle, Package, Check, Plus, Store } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import { X, MessageCircle, Package, Check, Plus, ShoppingCart } from "lucide-react";
 import { Product } from "../../types";
 import { getProductEnquiryUrl, STORE_CONFIG } from "../../config/storeConfig";
 import { FALLBACK_PRODUCT_IMAGE } from "../../services/storageService";
@@ -9,8 +9,8 @@ interface ProductQuickViewModalProps {
   initialVariant?: string;
   isOpen: boolean;
   onClose: () => void;
-  onAddToList: (product: Product, selectedVariant: string) => void;
-  isInList: boolean;
+  onAddToCart: (product: Product, selectedVariant: string) => void;
+  isInCart: boolean;
 }
 
 export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
@@ -18,11 +18,13 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
   initialVariant,
   isOpen,
   onClose,
-  onAddToList,
-  isInList,
+  onAddToCart,
+  isInCart,
 }) => {
   const [selectedVariant, setSelectedVariant] = useState<string>("");
-  const [addedAnimation, setAddedAnimation] = useState(false);
+  const [addedFeedback, setAddedFeedback] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (product) {
@@ -36,85 +38,111 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
     }
   }, [product, initialVariant]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      previousFocusRef.current?.focus();
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen || !product) return null;
 
-  const handleAddToList = () => {
-    onAddToList(product, selectedVariant);
-    setAddedAnimation(true);
-    setTimeout(() => setAddedAnimation(false), 1500);
+  const handleAddToCart = () => {
+    onAddToCart(product, selectedVariant);
+    setAddedFeedback(true);
+    setTimeout(() => setAddedFeedback(false), 1500);
   };
 
   const whatsappUrl = getProductEnquiryUrl(product.name, selectedVariant);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-      <div 
-        className="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-forest-800/15"
+    <div
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/55 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-soft"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quick-view-product-title"
+    >
+      <div
+        className="relative bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-soft-lg border border-line animate-scale-soft"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
+          ref={closeBtnRef}
+          type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/95 hover:bg-cream-100 text-charcoal-800 transition-colors shadow-sm border border-forest-800/10 focus:outline-none focus:ring-2 focus:ring-forest-600"
-          aria-label="Close modal"
+          className="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-xl bg-white/95 hover:bg-cream-100 text-charcoal-900 transition-colors shadow-soft-sm border border-line flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
+          aria-label="Close product preview"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-2">
           {/* Left: Product Image */}
-          <div className="relative aspect-square md:aspect-auto bg-cream-50 flex items-center justify-center p-4 overflow-hidden">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="w-full h-full object-cover rounded-2xl shadow-xs"
-              onError={(e) => {
-                e.currentTarget.src = FALLBACK_PRODUCT_IMAGE;
-              }}
-            />
-            <div className="absolute top-4 left-4 flex flex-col gap-1.5">
-              {product.brand && (
-                <span className="px-2.5 py-1 rounded-md text-xs font-black uppercase tracking-wider bg-forest-900 text-cream-100 shadow-xs border border-forest-700/50">
-                  {product.brand}
-                </span>
-              )}
-              {product.featured && (
-                <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-mango-400 text-forest-950 shadow-xs border border-mango-500/30">
-                  Popular Essential
-                </span>
-              )}
-            </div>
-
-            <div className="absolute bottom-4 left-4">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-white/95 text-forest-800 border border-forest-800/20 shadow-xs">
-                <span className="w-2 h-2 rounded-full bg-fresh"></span>
-                In Stock at {STORE_CONFIG.shortName}
-              </span>
+          <div className="bg-cream-50 flex items-center justify-center p-5 border-b md:border-b-0 md:border-r border-line">
+            <div className="aspect-square w-full rounded-xl overflow-hidden bg-white border border-line">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.currentTarget.src = FALLBACK_PRODUCT_IMAGE;
+                }}
+              />
             </div>
           </div>
 
-          {/* Right: Product Details & WhatsApp CTA */}
-          <div className="p-6 md:p-8 flex flex-col justify-between">
+          {/* Right: Details & Actions */}
+          <div className="p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              {product.subcategory && (
-                <span className="text-xs font-bold text-forest-700 uppercase tracking-wider block mb-1">
-                  {product.subcategory}
-                </span>
-              )}
-              <h2 className="text-xl sm:text-2xl font-black text-forest-950 leading-tight">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                {product.brand && (
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-forest-700">
+                    {product.brand}
+                  </span>
+                )}
+                {product.subcategory && (
+                  <span className="text-[11px] text-charcoal-700">
+                    • {product.subcategory}
+                  </span>
+                )}
+                {product.featured && (
+                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-mango-100 text-mango-800">
+                    Featured
+                  </span>
+                )}
+              </div>
+
+              <h2
+                id="quick-view-product-title"
+                className="text-xl sm:text-2xl font-bold text-charcoal-900 leading-snug pr-6"
+              >
                 {product.name}
               </h2>
 
-              <p className="text-sm text-charcoal-700 mt-3 leading-relaxed font-normal">
-                {product.shortDescription}
+              <p className="text-sm text-charcoal-700 mt-2.5 leading-relaxed">
+                {product.shortDescription || "Available for enquiry at Sunil Kirana Store."}
               </p>
 
-              {/* Pack Size / Variant Options */}
-              <div className="mt-5 pt-4 border-t border-forest-800/10">
-                <label className="block text-xs font-bold text-charcoal-900 mb-2 flex items-center gap-1.5">
-                  <Package className="w-3.5 h-3.5 text-forest-700" />
-                  <span>Select Pack Size or Variant:</span>
-                </label>
+              {/* Pack Size / Variant Selector */}
+              <div className="mt-5 pt-4 border-t border-line">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-charcoal-900 mb-2">
+                  <Package className="w-3.5 h-3.5 text-forest-800" />
+                  <span>Select Pack Size / Variant</span>
+                </div>
 
                 {product.variants && product.variants.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
@@ -123,10 +151,10 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
                         key={v}
                         type="button"
                         onClick={() => setSelectedVariant(v)}
-                        className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-all ${
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
                           selectedVariant === v
-                            ? "bg-forest-800 text-white border-forest-800 shadow-sm"
-                            : "bg-cream-50 hover:bg-cream-100 text-charcoal-800 border-forest-800/15"
+                            ? "bg-forest-800 text-white border-forest-800"
+                            : "bg-cream-50 hover:bg-cream-100 text-charcoal-900 border-line"
                         }`}
                       >
                         {v}
@@ -134,54 +162,56 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
                     ))}
                   </div>
                 ) : (
-                  <span className="text-sm font-bold text-forest-900 bg-forest-50 px-3 py-1.5 rounded-xl border border-forest-800/15 inline-block">
-                    Standard Size: {product.packSize}
+                  <span className="text-xs font-semibold text-forest-800 bg-forest-50 px-3 py-1.5 rounded-lg border border-line inline-block">
+                    Standard: {product.packSize}
                   </span>
                 )}
               </div>
 
-              {/* Message Preview Box */}
-              <div className="mt-5 p-3.5 rounded-2xl bg-cream-50 border border-forest-800/15 text-xs text-charcoal-800">
-                <span className="font-bold text-forest-900 block mb-0.5">Pre-filled WhatsApp Message:</span>
-                <p className="italic text-[11px] text-charcoal-700">
-                  "Hello {STORE_CONFIG.name}, I would like to enquire about {product.name} ({selectedVariant}). Please share availability and details."
+              {/* Pre-filled Message Preview */}
+              <div className="mt-4 p-3 rounded-xl bg-cream-100 border border-line text-xs">
+                <span className="font-semibold text-charcoal-900 block mb-0.5">
+                  WhatsApp Enquiry Preview
+                </span>
+                <p className="text-[11px] text-charcoal-700 italic leading-relaxed">
+                  “Hello {STORE_CONFIG.name}, I would like to enquire about {product.name} ({selectedVariant}). Please share availability and details.”
                 </p>
               </div>
             </div>
 
             {/* Action Buttons */}
-            <div className="mt-6 pt-4 border-t border-forest-800/10 space-y-2.5">
+            <div className="mt-6 pt-4 border-t border-line space-y-2.5">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-sm shadow-soft transition-all border border-forest-700"
+                className="w-full h-11 inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-semibold text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
               >
-                <div className="w-4 h-4 rounded-full bg-wa flex items-center justify-center">
+                <span className="w-4 h-4 rounded-full bg-wa flex items-center justify-center shrink-0">
                   <MessageCircle className="w-2.5 h-2.5 fill-white text-white" />
-                </div>
-                <span>Enquire on WhatsApp Now</span>
+                </span>
+                <span>Enquire on WhatsApp</span>
               </a>
 
               <button
                 type="button"
-                onClick={handleAddToList}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-forest-800/20 hover:border-forest-600 bg-white hover:bg-cream-50 text-charcoal-900 font-bold text-xs transition-colors"
+                onClick={handleAddToCart}
+                className="w-full h-10 inline-flex items-center justify-center gap-2 px-4 rounded-xl border border-line hover:border-forest-700/40 bg-white hover:bg-cream-50 text-charcoal-900 font-semibold text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
               >
-                {addedAnimation ? (
+                {addedFeedback ? (
                   <>
-                    <Check className="w-4 h-4 text-fresh" />
-                    <span className="text-forest-900">Added to Grocery Enquiry List!</span>
+                    <Check className="w-4 h-4 text-forest-700" />
+                    <span className="text-forest-800">Added to Cart</span>
                   </>
-                ) : isInList ? (
+                ) : isInCart ? (
                   <>
-                    <Check className="w-4 h-4 text-fresh" />
-                    <span>In Your Grocery List (+1)</span>
+                    <ShoppingCart className="w-4 h-4 text-forest-700" />
+                    <span>In Cart (+1)</span>
                   </>
                 ) : (
                   <>
-                    <Plus className="w-4 h-4 text-forest-700" />
-                    <span>Add to Grocery Enquiry List (Parchi)</span>
+                    <Plus className="w-4 h-4 text-forest-800" />
+                    <span>Add to Cart</span>
                   </>
                 )}
               </button>

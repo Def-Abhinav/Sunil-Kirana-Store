@@ -7,78 +7,82 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Harvest Fresh Palette
+        // Refined Emerald & Warm Ivory Design Tokens
         forest: {
-          50: '#F0F7F2',
-          100: '#DCEDE2',
-          200: '#BCDEC8',
-          300: '#92C8A7',
-          400: '#5BA97D',
-          500: '#2E8752', // Fresh green accent
-          600: '#227244',
-          700: '#1B5E39',
-          800: '#185B3A', // Primary forest green
-          900: '#12452C',
-          950: '#0A291A',
+          50: '#ECFDF5',
+          100: '#D1FAE5',
+          200: '#A7F3D0',
+          300: '#6EE7B7',
+          400: '#34D399',
+          500: '#10B981', // Accent green
+          600: '#059669',
+          700: '#047857', // Secondary green
+          800: '#064E3B', // Primary emerald
+          900: '#053E2F',
+          950: '#03291F',
         },
         fresh: {
-          DEFAULT: '#2E8752', // Fresh green
-          hover: '#257245',
-          light: '#EAF5EE',
+          DEFAULT: '#10B981', // Accent green
+          hover: '#047857',   // Secondary green
+          light: '#ECFDF5',
         },
         mango: {
-          50: '#FEF9ED',
-          100: '#FDF1D3',
-          200: '#FBE2A5',
-          300: '#F8CE70',
-          400: '#F6B832', // Mango yellow accent
-          500: '#E4A018',
-          600: '#C68010',
-          700: '#9E5D10',
-          800: '#814A14',
-          900: '#6C3D15',
+          50: '#FCF8EE',
+          100: '#F7EDD4',
+          200: '#EFDAA8',
+          300: '#E3C27B',
+          400: '#D4A853', // Premium gold accent
+          500: '#C29239',
+          600: '#A17424',
+          700: '#7D571A',
+          800: '#5F4215',
+          900: '#473110',
         },
         tomato: {
-          50: '#FDF3EE',
-          100: '#FCE3D8',
-          200: '#F8C4B0',
-          300: '#F29F81',
-          400: '#E96B3A', // Tomato orange high-emphasis
-          500: '#D54F1C',
-          600: '#B83B13',
-          700: '#922E13',
+          50: '#FEF2F2',
+          100: '#FEE2E2',
+          200: '#FECACA',
+          300: '#FCA5A5',
+          400: '#EF4444',
+          500: '#DC2626',
+          600: '#B91C1C',
+          700: '#991B1B',
         },
         cream: {
-          50: '#FFFCF6',
-          100: '#FFF8E9', // Primary warm cream page background
-          200: '#FBF0D8',
-          300: '#F4E3C1',
-          400: '#E7CCA0',
-          500: '#D4B07C',
+          50: '#FCFBF8',
+          100: '#F8F7F2', // Warm ivory background
+          200: '#EFECE3',
+          300: '#E2E8E4', // Border colour
+          400: '#CBD5CE',
+          500: '#94A3B8',
         },
         charcoal: {
-          700: '#3D443C',
-          800: '#2E352D',
-          900: '#242923', // Main text
-          950: '#181D17',
+          700: '#64748B', // Secondary text
+          800: '#33413D',
+          900: '#172522', // Primary text
+          950: '#0F1917',
+        },
+        line: {
+          DEFAULT: '#E2E8E4',
         },
         wa: {
-          DEFAULT: '#25D366', // Authentic WhatsApp green
+          DEFAULT: '#25D366',
           dark: '#1EBE5D',
           hover: '#1DA851',
-        }
+        },
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
-        'soft-sm': '0 2px 8px -1px rgba(24, 91, 58, 0.06), 0 1px 3px -1px rgba(0, 0, 0, 0.04)',
-        'soft': '0 4px 16px -2px rgba(24, 91, 58, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04)',
-        'soft-lg': '0 10px 28px -4px rgba(24, 91, 58, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.05)',
-        'card-hover': '0 16px 36px -6px rgba(24, 91, 58, 0.16), 0 6px 16px -4px rgba(0, 0, 0, 0.05)',
-        'nav-btn': '0 2px 4px rgba(24, 91, 58, 0.04)',
-      }
+        'soft-sm': '0 1px 3px 0 rgba(23, 37, 34, 0.05), 0 1px 2px -1px rgba(23, 37, 34, 0.04)',
+        'soft': '0 4px 14px -2px rgba(6, 78, 59, 0.08), 0 2px 6px -2px rgba(23, 37, 34, 0.04)',
+        'soft-lg': '0 12px 28px -6px rgba(6, 78, 59, 0.12), 0 4px 10px -2px rgba(23, 37, 34, 0.05)',
+        'card-hover': '0 12px 24px -6px rgba(6, 78, 59, 0.12), 0 4px 10px -2px rgba(23, 37, 34, 0.04)',
+        'nav-btn': '0 1px 2px rgba(23, 37, 34, 0.04)',
+      },
     },
   },
   plugins: [],
-}
+};

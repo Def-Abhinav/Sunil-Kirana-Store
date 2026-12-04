@@ -11,9 +11,9 @@ export const WhyChooseUs: React.FC = () => {
     },
     {
       icon: <MessageSquare className="w-5 h-5 text-forest-800" />,
-      title: "Convenient WhatsApp Enquiries",
+      title: "Convenient WhatsApp Ordering",
       description:
-        "Confirm item availability, ask about pack sizes, and place orders directly from your phone.",
+        "Confirm item availability, ask about pack sizes, and send your cart directly from your phone.",
     },
     {
       icon: <HeartHandshake className="w-5 h-5 text-forest-800" />,
@@ -23,21 +23,21 @@ export const WhyChooseUs: React.FC = () => {
     },
     {
       icon: <Layers className="w-5 h-5 text-forest-800" />,
-      title: "15+ Curated Departments",
+      title: "Organised Department Aisles",
       description:
         "Browse grains, pulses, cooking oils, masalas, dairy, household essentials, and pooja items.",
     },
   ];
 
   return (
-    <section id="why-us" className="py-12 md:py-16 bg-white border-b border-forest-800/10">
+    <section id="why-us" className="py-12 md:py-16 bg-cream-100 border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-fresh">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-forest-700">
             Our Store Commitment
           </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-forest-950 mt-1.5 tracking-tight">
-            Why Shop at Sunil Kirana Store
+          <h2 className="text-2xl sm:text-3xl font-bold text-charcoal-900 mt-1.5 tracking-tight">
+            Why Choose Sunil Kirana Store
           </h2>
           <p className="text-sm text-charcoal-700 mt-1.5 leading-relaxed">
             Honest quality, dependable kitchen staples, and prompt local service every day.
@@ -48,15 +48,15 @@ export const WhyChooseUs: React.FC = () => {
           {pillars.map((pillar) => (
             <div
               key={pillar.title}
-              className="p-6 rounded-2xl bg-cream-50/70 border border-forest-800/10 flex flex-col"
+              className="p-6 rounded-2xl bg-white border border-line shadow-soft-sm flex flex-col"
             >
-              <div className="w-10 h-10 rounded-xl bg-white border border-forest-800/10 flex items-center justify-center mb-4">
+              <div className="w-10 h-10 rounded-xl bg-forest-50 border border-line flex items-center justify-center mb-4">
                 {pillar.icon}
               </div>
-              <h3 className="text-base font-semibold text-forest-950 mb-1.5 leading-snug">
+              <h3 className="text-base font-semibold text-charcoal-900 mb-1.5 leading-snug">
                 {pillar.title}
               </h3>
-              <p className="text-xs sm:text-sm text-charcoal-700 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-charcoal-700 leading-relaxed">
                 {pillar.description}
               </p>
             </div>

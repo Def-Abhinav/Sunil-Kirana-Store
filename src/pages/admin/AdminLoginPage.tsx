@@ -85,7 +85,7 @@ export const AdminLoginPage: React.FC = () => {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
-        <div className="bg-white py-8 px-6 sm:px-10 rounded-3xl shadow-soft-lg border border-forest-800/15 relative">
+        <div className="bg-white py-8 px-6 sm:px-10 rounded-2xl shadow-soft border border-line relative">
           {/* Supabase Not Configured Callout */}
           {!configured && (
             <div className="mb-6 bg-mango-50 border border-mango-300 rounded-2xl p-4 text-xs text-charcoal-800 space-y-2">
@@ -109,7 +109,7 @@ export const AdminLoginPage: React.FC = () => {
 
           {/* Error Message */}
           {errorMessage && (
-            <div className="mb-6 bg-tomato-50 border border-tomato-200 rounded-2xl p-4 text-xs text-tomato-600 flex items-start gap-2.5 animate-in fade-in duration-200">
+            <div className="mb-6 bg-tomato-50 border border-tomato-200 rounded-2xl p-4 text-xs text-tomato-600 flex items-start gap-2.5 animate-fade-soft">
               <AlertCircle className="w-4 h-4 text-tomato-500 mt-0.5 flex-shrink-0" />
               <div className="leading-relaxed">
                 <span>{errorMessage}</span>
@@ -228,7 +228,7 @@ export const AdminLoginPage: React.FC = () => {
 
       {/* First-Time Setup Instructions Modal */}
       {showSetupModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-soft">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-soft-lg border border-forest-800/20 max-h-[90vh] overflow-y-auto space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-forest-800/10">
               <div className="flex items-center gap-2">
